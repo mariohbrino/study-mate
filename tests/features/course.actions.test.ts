@@ -9,12 +9,17 @@ import {
   vi,
 } from "vitest";
 
-import { removeCourse, updateCourse } from "@/actions/course.action";
+import {
+  removeCourse,
+  storeCourse,
+  updateCourse,
+} from "@/actions/course.action";
 import { createCourseModel } from "@/models/course.model";
 import { createStudentModel } from "@/models/student.model";
 import { database } from "@/services/database.service";
 import type { CourseState } from "@/types/course.type";
 import type { Database } from "@/types/database.type";
+import { authStudentId } from "@tests/utils/student.util";
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("next/navigation", () => ({
@@ -44,6 +49,7 @@ describe("course server actions", () => {
 
   const createCourses = async () => {
     const student = await studentModel.store({
+      id: authStudentId,
       clerkId: "clerk-create-test",
       timezone: "UTC",
     });
@@ -65,6 +71,18 @@ describe("course server actions", () => {
     return { courses, student };
   };
 
+  it("can store a new course successfully", async () => {
+    await createCourses();
+    const formData = new FormData();
+    formData.set("name", "New Course");
+
+    await expect(storeCourse(formData)).rejects.toThrow(
+      "NEXT_REDIRECT:/courses",
+    );
+
+    expect(revalidatePath).toHaveBeenCalledWith("/courses");
+  });
+
   it("returns validation errors for invalid form data", async () => {
     const { courses } = await createCourses();
     const [course] = courses;
@@ -77,6 +95,34 @@ describe("course server actions", () => {
     expect(result.values).toEqual({ name: "" });
   });
 
+  it("removes the course, revalidates and redirects", async () => {
+    const { courses, student } = await createCourses();
+    const [course] = courses;
+
+    await expect(removeCourse(course.id)).rejects.toThrow(
+      "NEXT_REDIRECT:/courses",
+    );
+
+    expect(await courseModel.findById(course.id, student.id)).toBeNull();
+    expect(revalidatePath).toHaveBeenCalledWith("/courses");
+  });
+
+  it("updates the course, revalidates and redirects on valid data", async () => {
+    const { courses, student } = await createCourses();
+    const [course] = courses;
+    const formData = new FormData();
+    formData.set("name", "  Renamed Course  ");
+
+    await expect(updateCourse({}, course.id, formData)).rejects.toThrow(
+      "NEXT_REDIRECT:/courses",
+    );
+
+    expect((await courseModel.findById(course.id, student.id))?.name).toBe(
+      "Renamed Course",
+    );
+    expect(revalidatePath).toHaveBeenCalledWith("/courses");
+  });
+
   it("returns an error for an invalid course id", async () => {
     const formData = new FormData();
     formData.set("name", "Renamed");
@@ -87,46 +133,19 @@ describe("course server actions", () => {
     expect(result.values).toEqual({ name: "Renamed" });
   });
 
-  it("updates the course, revalidates and redirects on valid data", async () => {
-    const { courses } = await createCourses();
-    const [course] = courses;
-    const formData = new FormData();
-    formData.set("name", "  Renamed Course  ");
-
-    await expect(updateCourse({}, course.id, formData)).rejects.toThrow(
-      "NEXT_REDIRECT:/courses",
-    );
-
-    expect((await courseModel.findById(course.id))?.name).toBe(
-      "Renamed Course",
-    );
-    expect(revalidatePath).toHaveBeenCalledWith("/courses");
-  });
-
   it("does not modify the course when validation fails", async () => {
-    const { courses } = await createCourses();
+    const { courses, student } = await createCourses();
     const [course] = courses;
 
     await updateCourse({}, course.id, new FormData());
 
-    expect((await courseModel.findById(course.id))?.name).toBe(course.name);
-  });
-
-  it("removes the course, revalidates and redirects", async () => {
-    const { courses } = await createCourses();
-    const [course] = courses;
-
-    await expect(removeCourse(course.id)).rejects.toThrow(
-      "NEXT_REDIRECT:/courses",
+    expect((await courseModel.findById(course.id, student.id))?.name).toBe(
+      course.name,
     );
-
-    expect(await courseModel.findById(course.id)).toBeNull();
-    expect(revalidatePath).toHaveBeenCalledWith("/courses");
   });
 
   it("rejects an invalid course id on remove", async () => {
-    await expect(removeCourse("not-a-uuid")).rejects.toThrow(
-      "Invalid course ID",
-    );
+    const result = await removeCourse("not-a-uuid");
+    expect(result.message).toBe("Invalid course ID");
   });
 });

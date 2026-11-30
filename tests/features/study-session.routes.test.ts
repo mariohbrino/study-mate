@@ -5,6 +5,7 @@ import { createStudentModel } from "@/models/student.model";
 import { createStudySessionModel } from "@/models/study-session.model";
 import { database } from "@/services/database.service";
 import type { Database } from "@/types/database.type";
+import { authStudentId } from "@tests/utils/student.util";
 
 describe("study session API routes", () => {
   let client: Database;
@@ -27,7 +28,7 @@ describe("study session API routes", () => {
     let studySession;
 
     const student = await studentModel.store({
-      id: "00000000-0000-4000-8000-000000000000",
+      id: authStudentId,
       clerkId: `study-session-route-${crypto.randomUUID()}`,
       timezone: "UTC",
     });

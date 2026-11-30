@@ -5,6 +5,7 @@ import { GET as getCourses } from "@/app/api/courses/route";
 import { createCourseModel } from "@/models/course.model";
 import { createStudentModel } from "@/models/student.model";
 import { database } from "@/services/database.service";
+import { authStudentId } from "@tests/utils/student.util";
 
 describe("course API route handlers", () => {
   let client: ReturnType<typeof database>;
@@ -28,6 +29,7 @@ describe("course API route handlers", () => {
 
   const createCourses = async () => {
     const student = await studentModel.store({
+      id: authStudentId,
       clerkId: "clerk-create-test",
       timezone: "UTC",
     });

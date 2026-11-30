@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 
 import { courses } from "@/database/schema";
 import type { Course } from "@/types/course.type";
@@ -6,8 +6,11 @@ import type { Database } from "@/types/database.type";
 
 export const createCourseModel = (db: Database) => {
   return {
-    async get() {
-      const courseList = await db.select().from(courses);
+    async get(studentId: string) {
+      const courseList = await db
+        .select()
+        .from(courses)
+        .where(eq(courses.studentId, studentId));
       return courseList;
     },
 
@@ -23,11 +26,11 @@ export const createCourseModel = (db: Database) => {
       return course;
     },
 
-    async findById(id: string) {
+    async findById(id: string, studentId: string) {
       const [course] = await db
         .select()
         .from(courses)
-        .where(eq(courses.id, id));
+        .where(and(eq(courses.id, id), eq(courses.studentId, studentId)));
 
       return course ?? null;
     },

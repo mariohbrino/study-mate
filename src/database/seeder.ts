@@ -5,8 +5,8 @@ import { reset } from "drizzle-seed";
 import { Pool } from "pg";
 
 import { loadDatabaseConfig } from "@/configs/database.config";
+import { studentsData } from "@/database/fixtures/initial.fixture";
 import * as schemas from "@/database/schema";
-import type { Student } from "@/types/student.type";
 import { createSslOptions } from "@/utils/database.util";
 
 const configDatabase = () => {
@@ -27,34 +27,27 @@ const configDatabase = () => {
 const main = async () => {
   const { db, pool } = configDatabase();
 
-  const student: Omit<Student, "id" | "createdAt" | "updatedAt">[] = [
-    {
-      clerkId: "clerk-id-test-data",
-      timezone: "UTC",
-    },
-  ];
-
-  const courses = ["Test Course 1", "Test Course 2", "Test Course 3"];
-
   try {
     await reset(db, schemas);
 
-    // Seed test student data.
-    const [user] = await db
-      .insert(schemas.students)
-      .values(student)
-      .returning();
+    for (let index = 0; index < studentsData.length; index++) {
+      const student = studentsData[index];
+      const [user] = await db
+        .insert(schemas.students)
+        .values(student.data)
+        .returning();
 
-    // Seed test course data.
-    await db
-      .insert(schemas.courses)
-      .values(
-        courses.map((name) => ({
-          name,
-          studentId: user.id,
-        })),
-      )
-      .returning();
+      const course = student.courses;
+      await db
+        .insert(schemas.courses)
+        .values(
+          course.map(({ name }) => ({
+            name,
+            studentId: user.id,
+          })),
+        )
+        .returning();
+    }
   } finally {
     await pool.end();
   }

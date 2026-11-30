@@ -1,3 +1,4 @@
+import { getAuthStudent } from "@/domains/student.domain";
 import { createCourseModel } from "@/models/course.model";
 import { courseIdSchema } from "@/schemas/course.schema";
 import { database } from "@/services/database.service";
@@ -10,16 +11,22 @@ export async function GET(
   _request: Request,
   context: CourseRouteContext,
 ): Promise<Response> {
-  const { id } = await context.params;
-  const validation = courseIdSchema.safeParse({ id });
-
-  if (!validation.success) {
-    return Response.json({ error: "Invalid course ID." }, { status: 400 });
-  }
-
   try {
+    const authStudent = await getAuthStudent();
+    if (!authStudent) {
+      return Response.json({ error: "Unauthorized." }, { status: 401 });
+    }
+
+    const { id } = await context.params;
+    const validation = courseIdSchema.safeParse({ id });
+
+    if (!validation.success) {
+      return Response.json({ error: "Invalid course ID." }, { status: 400 });
+    }
+
     const course = await createCourseModel(database()).findById(
       validation.data.id,
+      authStudent.id,
     );
 
     if (!course) {

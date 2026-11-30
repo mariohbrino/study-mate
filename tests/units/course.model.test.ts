@@ -3,12 +3,13 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createCourseModel } from "@/models/course.model";
 import { createStudentModel } from "@/models/student.model";
 import { database } from "@/services/database.service";
+import { authStudentId } from "@tests/utils/student.util";
 
 describe("course model unit tests", () => {
   let client: ReturnType<typeof database>;
   let studentModel: ReturnType<typeof createStudentModel>;
   let courseModel: ReturnType<typeof createCourseModel>;
-  const missingId: string = "00000000-0000-4000-8000-000000000000";
+  const missingId: string = "00000000-0000-4000-9000-000000000000";
 
   beforeAll(() => {
     client = database();
@@ -26,6 +27,7 @@ describe("course model unit tests", () => {
 
   const createCourses = async () => {
     const student = await studentModel.store({
+      id: authStudentId,
       clerkId: "clerk-create-test",
       timezone: "UTC",
     });
@@ -48,14 +50,14 @@ describe("course model unit tests", () => {
   };
 
   it("should retrieve a empty list of courses", async () => {
-    const result = await courseModel.get();
+    const result = await courseModel.get(missingId);
     expect(result).toEqual([]);
   });
 
   it("should retrieve a list of courses", async () => {
-    const { courses } = await createCourses();
+    const { courses, student } = await createCourses();
 
-    const result = await courseModel.get();
+    const result = await courseModel.get(student.id);
 
     expect(result).toEqual(courses);
   });
@@ -69,10 +71,10 @@ describe("course model unit tests", () => {
   });
 
   it("should retrieve a course by id", async () => {
-    const { courses } = await createCourses();
+    const { courses, student } = await createCourses();
     const course = courses[0];
 
-    const result = await courseModel.findById(course.id);
+    const result = await courseModel.findById(course.id, student.id);
 
     expect(result).toEqual(course);
   });
@@ -95,12 +97,12 @@ describe("course model unit tests", () => {
   });
 
   it("should remove a course", async () => {
-    const { courses } = await createCourses();
+    const { courses, student } = await createCourses();
     const course = courses[0];
 
     await courseModel.remove(course.id);
 
-    const result = await courseModel.findById(course.id);
+    const result = await courseModel.findById(course.id, student.id);
 
     expect(result).toBeNull();
   });
@@ -114,7 +116,7 @@ describe("course model unit tests", () => {
   });
 
   it("should return null when a course is not found", async () => {
-    const result = await courseModel.findById(missingId);
+    const result = await courseModel.findById(missingId, missingId);
 
     expect(result).toBeNull();
   });
@@ -142,7 +144,9 @@ describe("course model unit tests", () => {
   });
 
   it("should throw when the ID is not a valid UUID for findById", async () => {
-    await expect(courseModel.findById("non-valid-id")).rejects.toThrow();
+    await expect(
+      courseModel.findById("non-valid-id", "non-valid-id"),
+    ).rejects.toThrow();
   });
 
   it("should throw when the ID is not a valid UUID for update", async () => {
