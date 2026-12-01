@@ -19,7 +19,7 @@ Out of scope:
 
 ## 3. Course Data
 
-A course has a `name` (required, trimmed, 1–255 characters) and belongs to the authenticated student. A student cannot have two courses with the same name. Validation is shared by all actions through `src/schemas/course.schema.ts`.
+A course has a `name` (required, trimmed, 1–120 characters) and belongs to the authenticated student. A student cannot have two courses with the same name. Validation is shared by all actions through `src/schemas/course.schema.ts`.
 
 ## 4. Pages
 
@@ -65,13 +65,12 @@ All actions:
 
 Additional behavior:
 
-- Delete asks for confirmation before the course is removed.
 - Creating or renaming a course to a name the student already uses shows a field error instead of failing with a generic error.
 - Forms disable the submit button while pending.
 
 ## 6. Implementation Notes
 
-- Pages are server components by default; only interactive pieces (layout switch, delete confirmation, forms) are client components.
+- Pages are server components by default; only interactive pieces (layout switch, forms) are client components.
 - Create the components in `src/components/courses/` (`CourseContent`, `CourseList`, `CourseTable`) with pagination and actions.
 - Follow the theme tokens described in [theme.md](./theme.md); use Tailwind utilities only.
 
@@ -81,7 +80,7 @@ Additional behavior:
 - Pagination navigates between pages and keeps the layout selection.
 - A student can create a course; it appears in the list after redirect.
 - A student can open a course's details page, edit its name, and delete it after confirming.
-- Invalid input (empty or over 255 characters) shows field errors and keeps the entered value.
+- Invalid input (empty or over 120 characters) shows field errors and keeps the entered value.
 - Duplicate course names for the same student are rejected with a clear message.
 - Accessing, editing, or deleting another student's course is rejected.
 - Unauthenticated requests to the actions are rejected.
