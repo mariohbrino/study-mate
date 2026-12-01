@@ -79,7 +79,7 @@ Additional behavior:
 - A student sees only their own courses on `/courses` and can switch between card and table layouts.
 - Pagination navigates between pages and keeps the layout selection.
 - A student can create a course; it appears in the list after redirect.
-- A student can open a course's details page, edit its name, and delete it after confirming.
+- A student can open a course's details page, edit its name, and delete it.
 - Invalid input (empty or over 120 characters) shows field errors and keeps the entered value.
 - Duplicate course names for the same student are rejected with a clear message.
 - Accessing, editing, or deleting another student's course is rejected.
