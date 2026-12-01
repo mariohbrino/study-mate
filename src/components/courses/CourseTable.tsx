@@ -21,27 +21,38 @@ export default function CourseTable({ courses }: { courses: Course[] }) {
           </tr>
         </thead>
         <tbody className="divide-border divide-y">
-          {courses.map((course) => (
-            <tr
-              className="hover:bg-accent/40 transition-colors"
-              key={course.id}
-            >
-              <td className="px-4 py-3 font-medium">
-                <Link
-                  className="hover:underline"
-                  href={`/courses/${course.id}`}
-                >
-                  {course.name}
-                </Link>
-              </td>
-              <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
-                {formatDate(course.createdAt)}
-              </td>
-              <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
-                {formatDate(course.updatedAt)}
+          {courses.length === 0 ? (
+            <tr>
+              <td
+                className="text-muted-foreground px-4 py-6 text-center"
+                colSpan={3}
+              >
+                No courses found.
               </td>
             </tr>
-          ))}
+          ) : (
+            courses.map((course) => (
+              <tr
+                className="hover:bg-accent/40 transition-colors"
+                key={course.id}
+              >
+                <td className="px-4 py-3 font-medium">
+                  <Link
+                    className="hover:underline"
+                    href={`/courses/${course.id}`}
+                  >
+                    {course.name}
+                  </Link>
+                </td>
+                <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
+                  {formatDate(course.createdAt)}
+                </td>
+                <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
+                  {formatDate(course.updatedAt)}
+                </td>
+              </tr>
+            ))
+          )}
         </tbody>
       </table>
     </div>
