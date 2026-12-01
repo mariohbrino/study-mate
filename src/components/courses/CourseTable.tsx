@@ -1,0 +1,49 @@
+import Link from "next/link";
+
+import type { Course } from "@/types/course.type";
+import { formatDate } from "@/utils/data-format.util";
+
+export default function CourseTable({ courses }: { courses: Course[] }) {
+  return (
+    <div className="bg-card border-border overflow-x-auto rounded-lg border shadow-sm">
+      <table className="w-full border-collapse text-left text-sm">
+        <thead className="border-border bg-card border-b">
+          <tr>
+            <th className="text-foreground px-4 py-3 text-xs font-semibold tracking-wider uppercase">
+              Title
+            </th>
+            <th className="text-foreground px-4 py-3 text-xs font-semibold tracking-wider uppercase">
+              Created At
+            </th>
+            <th className="text-foreground px-4 py-3 text-xs font-semibold tracking-wider uppercase">
+              Updated At
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-border divide-y">
+          {courses.map((course) => (
+            <tr
+              className="hover:bg-accent/40 transition-colors"
+              key={course.id}
+            >
+              <td className="px-4 py-3 font-medium">
+                <Link
+                  className="hover:underline"
+                  href={`/courses/${course.id}`}
+                >
+                  {course.name}
+                </Link>
+              </td>
+              <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
+                {formatDate(course.createdAt)}
+              </td>
+              <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
+                {formatDate(course.updatedAt)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

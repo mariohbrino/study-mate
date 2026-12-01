@@ -1,3 +1,4 @@
+import { NextRequest } from "next/server";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { GET as getCourse } from "@/app/api/courses/[id]/route";
@@ -5,6 +6,7 @@ import { GET as getCourses } from "@/app/api/courses/route";
 import { createCourseModel } from "@/models/course.model";
 import { createStudentModel } from "@/models/student.model";
 import { database } from "@/services/database.service";
+import type { PaginationResponse } from "@/types/pagination.type";
 import { authStudentId } from "@tests/utils/student.util";
 
 describe("course API route handlers", () => {
@@ -54,8 +56,10 @@ describe("course API route handlers", () => {
   it("returns all courses", async () => {
     const { courses } = await createCourses();
 
-    const response = await getCourses();
-    const body: unknown = await response.json();
+    const response = await getCourses(
+      new NextRequest("http://localhost/api/courses"),
+    );
+    const body = (await response.json()) as PaginationResponse;
 
     expect(response.status).toBe(200);
     expect(body).toMatchObject({
@@ -68,11 +72,13 @@ describe("course API route handlers", () => {
   });
 
   it("returns an empty list when there are no courses", async () => {
-    const response = await getCourses();
-    const body: unknown = await response.json();
+    const response = await getCourses(
+      new NextRequest("http://localhost/api/courses"),
+    );
+    const body = (await response.json()) as PaginationResponse;
 
     expect(response.status).toBe(200);
-    expect(body).toEqual({ data: [] });
+    expect(body.data).toEqual([]);
   });
 
   it("returns a course by route ID", async () => {
@@ -80,7 +86,7 @@ describe("course API route handlers", () => {
     const created = courses[0];
 
     const response = await getCourse(
-      new Request(`http://localhost/api/courses/${created.id}`),
+      new NextRequest(`http://localhost/api/courses/${created.id}`),
       { params: Promise.resolve({ id: created.id }) },
     );
     const body: unknown = await response.json();
@@ -93,7 +99,7 @@ describe("course API route handlers", () => {
 
   it("rejects an invalid route ID", async () => {
     const response = await getCourse(
-      new Request("http://localhost/api/courses/invalid-id"),
+      new NextRequest("http://localhost/api/courses/invalid-id"),
       { params: Promise.resolve({ id: "invalid-id" }) },
     );
 
@@ -105,7 +111,7 @@ describe("course API route handlers", () => {
 
   it("returns 404 when a course does not exist", async () => {
     const response = await getCourse(
-      new Request(`http://localhost/api/courses/${missingId}`),
+      new NextRequest(`http://localhost/api/courses/${missingId}`),
       { params: Promise.resolve({ id: missingId }) },
     );
 

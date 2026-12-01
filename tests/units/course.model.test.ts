@@ -3,6 +3,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createCourseModel } from "@/models/course.model";
 import { createStudentModel } from "@/models/student.model";
 import { database } from "@/services/database.service";
+import type { PaginationResponse } from "@/types/pagination.type";
 import { authStudentId } from "@tests/utils/student.util";
 
 describe("course model unit tests", () => {
@@ -50,16 +51,16 @@ describe("course model unit tests", () => {
   };
 
   it("should retrieve a empty list of courses", async () => {
-    const result = await courseModel.get(missingId);
-    expect(result).toEqual([]);
+    const result = (await courseModel.get(missingId)) as PaginationResponse;
+    expect(result.data).toEqual([]);
   });
 
   it("should retrieve a list of courses", async () => {
     const { courses, student } = await createCourses();
 
-    const result = await courseModel.get(student.id);
+    const result = (await courseModel.get(student.id)) as PaginationResponse;
 
-    expect(result).toEqual(courses);
+    expect(result.data).toEqual(courses);
   });
 
   it("should store a course", async () => {

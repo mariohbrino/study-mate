@@ -6,16 +6,21 @@ import { z } from "zod";
 
 import { getAuthStudent } from "@/domains/student.domain";
 import { createCourseModel } from "@/models/course.model";
-import { courseIdSchema, courseUpdateSchema } from "@/schemas/course.schema";
+import { courseIdSchema, courseSchema } from "@/schemas/course.schema";
 import { database } from "@/services/database.service";
 import type { CourseState } from "@/types/course.type";
 
 export async function storeCourse(formData: FormData): Promise<CourseState> {
+  const authStudent = await getAuthStudent();
+  if (!authStudent) {
+    return { message: "Unauthorized." };
+  }
+
   const values = {
     name: formData.get("name")?.toString() ?? "",
   };
 
-  const validated = await courseUpdateSchema.safeParseAsync(values);
+  const validated = await courseSchema(authStudent.id).safeParseAsync(values);
   if (!validated.success) {
     return {
       errors: z.flattenError(validated.error).fieldErrors,
@@ -25,11 +30,6 @@ export async function storeCourse(formData: FormData): Promise<CourseState> {
   }
 
   try {
-    const authStudent = await getAuthStudent();
-    if (!authStudent) {
-      return { message: "Unauthorized." };
-    }
-
     const courseModel = createCourseModel(database());
     await courseModel.store(authStudent.id, validated.data);
   } catch (error) {
@@ -46,6 +46,11 @@ export async function updateCourse(
   courseId: string,
   formData: FormData,
 ): Promise<CourseState> {
+  const authStudent = await getAuthStudent();
+  if (!authStudent) {
+    return { message: "Unauthorized." };
+  }
+
   const values = {
     name: formData.get("name")?.toString() ?? "",
   };
@@ -58,7 +63,7 @@ export async function updateCourse(
     };
   }
 
-  const validated = await courseUpdateSchema.safeParseAsync(values);
+  const validated = await courseSchema(authStudent.id).safeParseAsync(values);
   if (!validated.success) {
     return {
       errors: z.flattenError(validated.error).fieldErrors,
@@ -68,11 +73,6 @@ export async function updateCourse(
   }
 
   try {
-    const authStudent = await getAuthStudent();
-    if (!authStudent) {
-      return { message: "Unauthorized." };
-    }
-
     const courseModel = createCourseModel(database());
     const course = await courseModel.findById(
       validatedId.data.id,
