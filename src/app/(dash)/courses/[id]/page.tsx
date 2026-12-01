@@ -24,13 +24,16 @@ const getCourse = async (id: string) => {
     const response = await fetch(endpointWithParams.toString(), {
       headers: { cookie: (await headers()).get("cookie") ?? "" },
     });
+    if (response.status === 404) {
+      return null;
+    }
     if (!response.ok) {
       throw new Error(`Request failed with status ${response.status}`);
     }
     const { data } = (await response.json()) as { data: Course };
     return data;
   } catch (error) {
-    console.error("Failed to fetch courses:", error);
+    console.error("Failed to fetch course:", error);
   }
   return null;
 };
