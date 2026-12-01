@@ -2,7 +2,6 @@
 
 import { clsx } from "clsx";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
 
 import CourseList from "@/components/courses/CourseList";
 import CourseTable from "@/components/courses/CourseTable";
@@ -23,13 +22,10 @@ export default function CourseContent({ courses }: { courses: Course[] }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  const viewParam = searchParams.get("view");
-  const [view, setView] = useState<CourseView>(
-    viewParam === "table" ? "table" : "list",
-  );
+  const view: CourseView =
+    searchParams.get("view") === "table" ? "table" : "list";
 
   const handleViewChange = (value: CourseView) => {
-    setView(value);
     const params = new URLSearchParams(searchParams.toString());
     params.set("view", value);
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
