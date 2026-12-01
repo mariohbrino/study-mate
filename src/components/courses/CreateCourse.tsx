@@ -10,7 +10,7 @@ import type { FormState } from "@/types/form-state.type";
 
 const initialState: FormState<CourseField> = {};
 
-export const CourseCreateForm = () => {
+export const CreateCourseForm = () => {
   const [state, formAction, pending] = useActionState(
     storeCourse,
     initialState,
@@ -20,6 +20,7 @@ export const CourseCreateForm = () => {
     <form
       action={formAction}
       aria-busy={pending}
+      noValidate
       className="border-border bg-card text-card-foreground flex w-full flex-col gap-6 rounded-xl border p-6 shadow-sm sm:p-8"
     >
       <header className="flex flex-col gap-1">
