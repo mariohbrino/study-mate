@@ -1,6 +1,11 @@
 import { auth } from "@clerk/nextjs/server";
+import type { Metadata } from "next";
 
 import { CreateCourseForm } from "@/components/courses/CreateCourse";
+
+export const metadata: Metadata = {
+  title: "Create Course",
+};
 
 export default async function NewCoursePage() {
   await auth.protect();

@@ -1,4 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
+import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -9,6 +10,10 @@ import { EditButton } from "@/components/ui/EditButton";
 import { Course } from "@/types/course.type";
 import { getBaseUrl } from "@/utils/base-url.util";
 import { formatDate } from "@/utils/data-format.util";
+
+export const metadata: Metadata = {
+  title: "Course Details",
+};
 
 type RouteParams = {
   params: Promise<{ id: string }>;

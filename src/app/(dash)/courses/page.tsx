@@ -1,5 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
+import type { Metadata } from "next";
 import { headers } from "next/headers";
+import Link from "next/link";
 import { Suspense } from "react";
 
 import CourseContent from "@/components/courses/CourseContent";
@@ -10,7 +12,10 @@ import type { Course, CourseQuery } from "@/types/course.type";
 import { PaginationResponse } from "@/types/pagination.type";
 import { getBaseUrl } from "@/utils/base-url.util";
 import { PAGINATION_LIMITS } from "@/utils/pagination.util";
-import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Courses",
+};
 
 type SearchParams = Promise<{
   page?: string;
