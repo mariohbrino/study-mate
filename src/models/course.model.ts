@@ -1,4 +1,4 @@
-import { and, eq, getTableColumns, ilike, or, sql } from "drizzle-orm";
+import { and, eq, getTableColumns, ilike, ne, or, sql } from "drizzle-orm";
 
 import { courses } from "@/database/schema";
 import type { Course } from "@/types/course.type";
@@ -62,11 +62,17 @@ export const createCourseModel = (db: Database) => {
       return course;
     },
 
-    async findByName(name: string, studentId: string) {
+    async findByName(name: string, studentId: string, excludeId?: string) {
       const [course] = await db
         .select()
         .from(courses)
-        .where(and(eq(courses.name, name), eq(courses.studentId, studentId)));
+        .where(
+          and(
+            eq(courses.name, name),
+            eq(courses.studentId, studentId),
+            excludeId ? ne(courses.id, excludeId) : undefined,
+          ),
+        );
 
       return course ?? null;
     },

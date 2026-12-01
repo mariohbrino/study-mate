@@ -47,10 +47,10 @@ export default function CourseContent({ courses }: { courses: Course[] }) {
           );
         })}
       </div>
-      {view === "table" ? (
-        <CourseTable courses={courses} />
-      ) : (
+      {view === "list" ? (
         <CourseList courses={courses} />
+      ) : (
+        <CourseTable courses={courses} />
       )}
     </div>
   );

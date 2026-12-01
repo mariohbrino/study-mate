@@ -72,7 +72,10 @@ export async function updateCourse(
     };
   }
 
-  const validated = await courseSchema(authStudent.id).safeParseAsync(values);
+  const validated = await courseSchema(
+    authStudent.id,
+    validatedId.data.id,
+  ).safeParseAsync(values);
   if (!validated.success) {
     return {
       errors: z.flattenError(validated.error).fieldErrors,

@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { RemoveCourse } from "@/components/courses/RemoveCourse";
+import { EditButton } from "@/components/ui/EditButton";
 import type { Course } from "@/types/course.type";
 import { formatDate } from "@/utils/data-format.util";
 
@@ -18,6 +20,9 @@ export default function CourseTable({ courses }: { courses: Course[] }) {
             <th className="text-foreground px-4 py-3 text-xs font-semibold tracking-wider uppercase">
               Updated At
             </th>
+            <th className="text-foreground px-4 py-3 text-xs font-semibold tracking-wider uppercase">
+              Actions
+            </th>
           </tr>
         </thead>
         <tbody className="divide-border divide-y">
@@ -25,7 +30,7 @@ export default function CourseTable({ courses }: { courses: Course[] }) {
             <tr>
               <td
                 className="text-muted-foreground px-4 py-6 text-center"
-                colSpan={3}
+                colSpan={4}
               >
                 No courses found.
               </td>
@@ -49,6 +54,15 @@ export default function CourseTable({ courses }: { courses: Course[] }) {
                 </td>
                 <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
                   {formatDate(course.updatedAt)}
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex flex-row items-center">
+                    <EditButton
+                      link={`/courses/${course.id}/edit`}
+                      label="Edit course"
+                    />
+                    <RemoveCourse id={course.id} />
+                  </div>
                 </td>
               </tr>
             ))

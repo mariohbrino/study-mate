@@ -6,8 +6,8 @@ export const courseIdSchema = z.object({
   id: z.uuid(),
 });
 
-export const courseSchema = (studentId: string) =>
-  z.object({
+export const courseSchema = (studentId: string, excludeId?: string) => {
+  return z.object({
     name: z
       .string()
       .trim()
@@ -15,8 +15,9 @@ export const courseSchema = (studentId: string) =>
       .max(120)
       .refine(
         async (name) => {
-          return isDuplicateCourse(name, studentId);
+          return isDuplicateCourse(name, studentId, excludeId);
         },
         { message: "A course with this name already exists." },
       ),
   });
+};

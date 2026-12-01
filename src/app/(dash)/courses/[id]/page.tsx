@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { z } from "zod";
 
+import { RemoveCourse } from "@/components/courses/RemoveCourse";
+import { EditButton } from "@/components/ui/EditButton";
 import { Course } from "@/types/course.type";
 import { getBaseUrl } from "@/utils/base-url.util";
 import { formatDate } from "@/utils/data-format.util";
@@ -67,11 +69,22 @@ export default async function CoursesPage({ params }: RouteParams) {
   return (
     <Suspense fallback={null}>
       <main className="bg-muted my-6 w-[min(100%-3rem,var(--container-5xl))] grow self-center rounded-2xl p-6 md:my-8">
-        <header className="mt-4 flex flex-col gap-1">
-          <p className="text-muted-foreground text-sm font-medium tracking-wide uppercase">
-            Course Details
-          </p>
-          <h1 className="text-3xl font-bold wrap-break-word">{course.name}</h1>
+        <header className="mt-4 flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
+          <div className="">
+            <p className="text-muted-foreground text-sm font-medium tracking-wide uppercase">
+              Course Details
+            </p>
+            <h1 className="text-3xl font-bold wrap-break-word">
+              {course.name}
+            </h1>
+          </div>
+          <div className="flex flex-row items-center">
+            <EditButton
+              link={`/courses/${course.id}/edit`}
+              label="Edit course"
+            />
+            <RemoveCourse id={course.id} />
+          </div>
         </header>
         <section
           aria-label="Course information"
