@@ -1,6 +1,7 @@
 "use client";
 
 import { clsx } from "clsx";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import CourseList from "@/components/courses/CourseList";
@@ -17,7 +18,22 @@ const VIEW_OPTIONS: { value: CourseView; label: string; Icon: LucideIcon }[] = [
 ];
 
 export default function CourseContent({ courses }: { courses: Course[] }) {
-  const [view, setView] = useState<CourseView>("list");
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const viewParam = searchParams.get("view");
+  const [view, setView] = useState<CourseView>(
+    viewParam === "table" ? "table" : "list",
+  );
+
+  const handleViewChange = (value: CourseView) => {
+    setView(value);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("view", value);
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <div
@@ -38,7 +54,7 @@ export default function CourseContent({ courses }: { courses: Course[] }) {
                   : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
               key={value}
-              onClick={() => setView(value)}
+              onClick={() => handleViewChange(value)}
               title={label}
               type="button"
             >
