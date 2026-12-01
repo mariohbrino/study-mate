@@ -7,7 +7,7 @@ import { formatDate } from "@/utils/data-format.util";
 
 export default function CourseTable({ courses }: { courses: Course[] }) {
   return (
-    <div className="bg-card border-border overflow-x-auto rounded-lg border shadow-sm">
+    <div className="bg-card border-border min-h-80 overflow-x-auto rounded-lg border shadow-sm">
       <table className="w-full border-collapse text-left text-sm">
         <thead className="border-border bg-card border-b">
           <tr>
