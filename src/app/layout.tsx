@@ -3,6 +3,7 @@ import ThemeProvider from "@/providers/ThemeProvider";
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 
 const inter = Inter({
@@ -57,7 +58,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <ClerkProvider>
           <ThemeProvider>
-            <Navigation />
+            <Suspense
+              fallback={
+                <header className="sticky top-0 z-50 h-18.25 border-b border-zinc-200 bg-white/95 dark:border-zinc-800 dark:bg-zinc-950/95" />
+              }
+            >
+              <Navigation />
+            </Suspense>
             {children}
           </ThemeProvider>
         </ClerkProvider>

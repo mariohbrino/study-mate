@@ -6,16 +6,28 @@ import { z } from "zod";
 
 import { getAuthStudent } from "@/domains/student.domain";
 import { createCourseModel } from "@/models/course.model";
-import { courseIdSchema, courseUpdateSchema } from "@/schemas/course.schema";
+import { courseIdSchema, courseSchema } from "@/schemas/course.schema";
 import { database } from "@/services/database.service";
-import type { CourseState } from "@/types/course.type";
+import type { CourseField } from "@/types/course.type";
+import type { FormState } from "@/types/form-state.type";
+import type { RemoveState } from "@/types/remove-state.type";
 
-export async function storeCourse(formData: FormData): Promise<CourseState> {
+export async function storeCourse(
+  prevState: FormState<CourseField>,
+  formData: FormData,
+): Promise<FormState<CourseField>> {
+  void prevState;
+
+  const authStudent = await getAuthStudent();
+  if (!authStudent) {
+    return { message: "Unauthorized." };
+  }
+
   const values = {
     name: formData.get("name")?.toString() ?? "",
   };
 
-  const validated = await courseUpdateSchema.safeParseAsync(values);
+  const validated = await courseSchema(authStudent.id).safeParseAsync(values);
   if (!validated.success) {
     return {
       errors: z.flattenError(validated.error).fieldErrors,
@@ -25,11 +37,6 @@ export async function storeCourse(formData: FormData): Promise<CourseState> {
   }
 
   try {
-    const authStudent = await getAuthStudent();
-    if (!authStudent) {
-      return { message: "Unauthorized." };
-    }
-
     const courseModel = createCourseModel(database());
     await courseModel.store(authStudent.id, validated.data);
   } catch (error) {
@@ -42,10 +49,17 @@ export async function storeCourse(formData: FormData): Promise<CourseState> {
 }
 
 export async function updateCourse(
-  _prevState: CourseState,
+  prevState: FormState<CourseField>,
   courseId: string,
   formData: FormData,
-): Promise<CourseState> {
+): Promise<FormState<CourseField>> {
+  void prevState;
+
+  const authStudent = await getAuthStudent();
+  if (!authStudent) {
+    return { message: "Unauthorized." };
+  }
+
   const values = {
     name: formData.get("name")?.toString() ?? "",
   };
@@ -58,7 +72,10 @@ export async function updateCourse(
     };
   }
 
-  const validated = await courseUpdateSchema.safeParseAsync(values);
+  const validated = await courseSchema(
+    authStudent.id,
+    validatedId.data.id,
+  ).safeParseAsync(values);
   if (!validated.success) {
     return {
       errors: z.flattenError(validated.error).fieldErrors,
@@ -68,11 +85,6 @@ export async function updateCourse(
   }
 
   try {
-    const authStudent = await getAuthStudent();
-    if (!authStudent) {
-      return { message: "Unauthorized." };
-    }
-
     const courseModel = createCourseModel(database());
     const course = await courseModel.findById(
       validatedId.data.id,
@@ -84,7 +96,11 @@ export async function updateCourse(
       };
     }
 
-    await courseModel.update(validatedId.data.id, validated.data);
+    await courseModel.update(
+      authStudent.id,
+      validatedId.data.id,
+      validated.data,
+    );
   } catch (error) {
     console.log("Error occurred while updating course", error);
     throw new Error("Failed to update course");
@@ -94,7 +110,7 @@ export async function updateCourse(
   redirect("/courses");
 }
 
-export async function removeCourse(courseId: string): Promise<CourseState> {
+export async function removeCourse(courseId: string): Promise<RemoveState> {
   const validated = await courseIdSchema.safeParseAsync({ id: courseId });
   if (!validated.success) {
     return { message: "Invalid course ID" };
@@ -117,7 +133,7 @@ export async function removeCourse(courseId: string): Promise<CourseState> {
       };
     }
 
-    await courseModel.remove(validated.data.id);
+    await courseModel.remove(authStudent.id, validated.data.id);
   } catch (error) {
     console.log("Error occurred while deleting course", error);
     throw new Error("Failed to delete course");
