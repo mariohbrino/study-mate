@@ -11,13 +11,14 @@ import { Course } from "@/types/course.type";
 import { PaginationResponse } from "@/types/pagination.type";
 import { getBaseUrl } from "@/utils/base-url.util";
 import { PAGINATION_LIMITS } from "@/utils/pagination.util";
+import Link from "next/link";
 
 type SearchParams = Promise<{ page?: string; query?: string; limit?: string }>;
 
 type PaginationParams = z.output<typeof paginationSchema>;
 
 const MAIN_CLASSES =
-  "bg-muted my-6 w-[min(100%-3rem,var(--container-5xl))] grow self-center rounded-2xl p-6 md:my-8";
+  "bg-muted my-6 w-[min(100%-3rem,var(--container-5xl))] grow self-center rounded-2xl flex flex-col gap-4 p-6 md:my-8";
 
 interface PageProps {
   searchParams: SearchParams;
@@ -106,7 +107,15 @@ export default async function CoursesPage({ searchParams }: PageProps) {
   return (
     <Suspense fallback={null}>
       <main className={MAIN_CLASSES}>
-        <h1 className="text-2xl font-bold">Courses</h1>
+        <div className="flex items-center justify-between">
+          <h1 className="text-2xl font-bold">Courses</h1>
+          <Link
+            className="bg-foreground text-background hover:bg-foreground/85 focus-visible:ring-ring inline-flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            href="/courses/new"
+          >
+            Create
+          </Link>
+        </div>
         <div className="flex flex-col gap-4">
           <CourseContent courses={courses.data} />
           <Pagination
