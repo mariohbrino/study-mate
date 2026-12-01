@@ -7,8 +7,8 @@ import { Suspense, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 const navigationLinks = [
-  { label: "Assignments", href: "/assignments", authRequired: true },
   { label: "Courses", href: "/courses", authRequired: true },
+  { label: "Assignments", href: "/assignments", authRequired: true },
   { label: "Study Planner", href: "/study-planner", authRequired: true },
 ];
 
