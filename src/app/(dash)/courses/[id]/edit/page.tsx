@@ -39,7 +39,13 @@ const getCourse = async (id: string) => {
 
 export default async function CourseEditPage({ params }: RouteParams) {
   await auth.protect();
-  const { id } = idSchema.parse(await params);
+  const validated = await idSchema.safeParseAsync(params);
+
+  if (!validated.success) {
+    notFound();
+  }
+
+  const { id } = validated.data;
   const course = await getCourse(id);
 
   if (!course) {
