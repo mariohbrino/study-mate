@@ -8,9 +8,16 @@ import { getAuthStudent } from "@/domains/student.domain";
 import { createCourseModel } from "@/models/course.model";
 import { courseIdSchema, courseSchema } from "@/schemas/course.schema";
 import { database } from "@/services/database.service";
-import type { CourseState } from "@/types/course.type";
+import type { CourseField } from "@/types/course.type";
+import type { FormState } from "@/types/form-state.type";
+import type { RemoveState } from "@/types/remove-state.type";
 
-export async function storeCourse(formData: FormData): Promise<CourseState> {
+export async function storeCourse(
+  prevState: FormState<CourseField>,
+  formData: FormData,
+): Promise<FormState<CourseField>> {
+  void prevState;
+
   const authStudent = await getAuthStudent();
   if (!authStudent) {
     return { message: "Unauthorized." };
@@ -42,10 +49,12 @@ export async function storeCourse(formData: FormData): Promise<CourseState> {
 }
 
 export async function updateCourse(
-  _prevState: CourseState,
+  prevState: FormState<CourseField>,
   courseId: string,
   formData: FormData,
-): Promise<CourseState> {
+): Promise<FormState<CourseField>> {
+  void prevState;
+
   const authStudent = await getAuthStudent();
   if (!authStudent) {
     return { message: "Unauthorized." };
@@ -94,7 +103,7 @@ export async function updateCourse(
   redirect("/courses");
 }
 
-export async function removeCourse(courseId: string): Promise<CourseState> {
+export async function removeCourse(courseId: string): Promise<RemoveState> {
   const validated = await courseIdSchema.safeParseAsync({ id: courseId });
   if (!validated.success) {
     return { message: "Invalid course ID" };

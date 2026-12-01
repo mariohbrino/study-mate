@@ -17,8 +17,9 @@ import {
 import { createCourseModel } from "@/models/course.model";
 import { createStudentModel } from "@/models/student.model";
 import { database } from "@/services/database.service";
-import type { CourseState } from "@/types/course.type";
+import type { CourseField } from "@/types/course.type";
 import type { Database } from "@/types/database.type";
+import type { FormState } from "@/types/form-state.type";
 import { authStudentId } from "@tests/utils/student.util";
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
@@ -76,7 +77,7 @@ describe("course server actions", () => {
     const formData = new FormData();
     formData.set("name", "New Course");
 
-    await expect(storeCourse(formData)).rejects.toThrow(
+    await expect(storeCourse({}, formData)).rejects.toThrow(
       "NEXT_REDIRECT:/courses",
     );
 
@@ -86,7 +87,7 @@ describe("course server actions", () => {
   it("returns validation errors for invalid form data", async () => {
     const { courses } = await createCourses();
     const [course] = courses;
-    const prevState: CourseState = {};
+    const prevState: FormState<CourseField> = {};
 
     const result = await updateCourse(prevState, course.id, new FormData());
 
