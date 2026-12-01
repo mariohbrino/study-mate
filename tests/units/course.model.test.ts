@@ -84,7 +84,7 @@ describe("course model unit tests", () => {
     const { courses, student } = await createCourses();
     const course = courses[0];
 
-    const result = await courseModel.update(course.id, {
+    const result = await courseModel.update(student.id, course.id, {
       name: "Updated Course",
     });
 
@@ -101,7 +101,7 @@ describe("course model unit tests", () => {
     const { courses, student } = await createCourses();
     const course = courses[0];
 
-    await courseModel.remove(course.id);
+    await courseModel.remove(student.id, course.id);
 
     const result = await courseModel.findById(course.id, student.id);
 
@@ -135,12 +135,12 @@ describe("course model unit tests", () => {
 
   it("a non-existing course should return null when updating", async () => {
     const data = { name: "Updated Course" };
-    const result = await courseModel.update(missingId, data);
+    const result = await courseModel.update(missingId, missingId, data);
     expect(result).toBeNull();
   });
 
   it("a non-existing course should return null when deleting", async () => {
-    const result = await courseModel.remove(missingId);
+    const result = await courseModel.remove(missingId, missingId);
     expect(result).toBeNull();
   });
 
@@ -152,10 +152,14 @@ describe("course model unit tests", () => {
 
   it("should throw when the ID is not a valid UUID for update", async () => {
     const data = { name: "Updated Course" };
-    await expect(courseModel.update("non-valid-id", data)).rejects.toThrow();
+    await expect(
+      courseModel.update("non-valid-id", "non-valid-id", data),
+    ).rejects.toThrow();
   });
 
   it("should throw when the ID is not a valid UUID for delete", async () => {
-    await expect(courseModel.remove("non-valid-id")).rejects.toThrow();
+    await expect(
+      courseModel.remove("non-valid-id", "non-valid-id"),
+    ).rejects.toThrow();
   });
 });

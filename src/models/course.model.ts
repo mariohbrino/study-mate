@@ -97,23 +97,23 @@ export const createCourseModel = (db: Database) => {
       return course;
     },
 
-    async update(id: string, data: Pick<Course, "name">) {
+    async update(studentId: string, id: string, data: Pick<Course, "name">) {
       const [course] = await db
         .update(courses)
         .set({
           ...data,
           updatedAt: new Date(),
         })
-        .where(eq(courses.id, id))
+        .where(and(eq(courses.id, id), eq(courses.studentId, studentId)))
         .returning();
 
       return course ?? null;
     },
 
-    async remove(id: string) {
+    async remove(studentId: string, id: string) {
       const [course] = await db
         .delete(courses)
-        .where(eq(courses.id, id))
+        .where(and(eq(courses.id, id), eq(courses.studentId, studentId)))
         .returning();
 
       return course ?? null;

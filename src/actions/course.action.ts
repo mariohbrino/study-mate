@@ -96,7 +96,11 @@ export async function updateCourse(
       };
     }
 
-    await courseModel.update(validatedId.data.id, validated.data);
+    await courseModel.update(
+      authStudent.id,
+      validatedId.data.id,
+      validated.data,
+    );
   } catch (error) {
     console.log("Error occurred while updating course", error);
     throw new Error("Failed to update course");
@@ -129,7 +133,7 @@ export async function removeCourse(courseId: string): Promise<RemoveState> {
       };
     }
 
-    await courseModel.remove(validated.data.id);
+    await courseModel.remove(authStudent.id, validated.data.id);
   } catch (error) {
     console.log("Error occurred while deleting course", error);
     throw new Error("Failed to delete course");
