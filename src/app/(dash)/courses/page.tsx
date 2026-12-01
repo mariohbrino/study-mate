@@ -1,21 +1,24 @@
 import { auth } from "@clerk/nextjs/server";
 import { headers } from "next/headers";
 import { Suspense } from "react";
-import type { z } from "zod";
 
 import CourseContent from "@/components/courses/CourseContent";
 import ErrorCard from "@/components/ErrorCard";
 import Pagination from "@/components/Pagination";
-import { paginationSchema } from "@/schemas/pagination.schema";
-import { Course } from "@/types/course.type";
+import { courseQuerySchema } from "@/schemas/course.schema";
+import type { Course, CourseQuery } from "@/types/course.type";
 import { PaginationResponse } from "@/types/pagination.type";
 import { getBaseUrl } from "@/utils/base-url.util";
 import { PAGINATION_LIMITS } from "@/utils/pagination.util";
 import Link from "next/link";
 
-type SearchParams = Promise<{ page?: string; query?: string; limit?: string }>;
+type SearchParams = Promise<{
+  page?: string;
+  limit?: string;
+  name?: string;
+}>;
 
-type PaginationParams = z.output<typeof paginationSchema>;
+type PaginationParams = CourseQuery;
 
 const MAIN_CLASSES =
   "bg-muted my-6 w-[min(100%-3rem,var(--container-5xl))] grow self-center rounded-2xl flex flex-col gap-4 p-6 md:my-8";
@@ -28,9 +31,12 @@ type CoursesResult =
   | { ok: true; courses: PaginationResponse<Course> }
   | { ok: false; status: number; message: string };
 
-const toQueryString = (params: PaginationParams) => {
+const toQueryString = ({ query, ...pagination }: PaginationParams) => {
   return new URLSearchParams(
-    Object.entries(params).map(([key, value]) => [key, String(value)]),
+    Object.entries({ ...pagination, ...query }).map(([key, value]) => [
+      key,
+      String(value),
+    ]),
   ).toString();
 };
 
@@ -60,7 +66,7 @@ const getCourses = async (params: PaginationParams): Promise<CoursesResult> => {
 export default async function CoursesPage({ searchParams }: PageProps) {
   await auth.protect();
 
-  const validated = paginationSchema.safeParse(await searchParams);
+  const validated = courseQuerySchema.safeParse(await searchParams);
   if (!validated.success) {
     return (
       <main className={MAIN_CLASSES}>

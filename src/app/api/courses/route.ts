@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 
 import { getAuthStudent } from "@/domains/student.domain";
 import { createCourseModel } from "@/models/course.model";
-import { paginationSchema } from "@/schemas/pagination.schema";
+import { courseQuerySchema } from "@/schemas/course.schema";
 import { database } from "@/services/database.service";
 
 export async function GET(request: NextRequest): Promise<Response> {
@@ -13,7 +13,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     }
 
     const { searchParams } = new URL(request.url);
-    const validated = paginationSchema.safeParse(
+    const validated = courseQuerySchema.safeParse(
       Object.fromEntries(searchParams),
     );
     if (!validated.success) {

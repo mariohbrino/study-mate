@@ -1,4 +1,4 @@
-import { and, eq, getTableColumns, ilike, ne, or, sql } from "drizzle-orm";
+import { and, eq, getTableColumns, ilike, ne, sql } from "drizzle-orm";
 
 import { courses } from "@/database/schema";
 import type { Course } from "@/types/course.type";
@@ -6,20 +6,22 @@ import type { Database } from "@/types/database.type";
 import type { PaginationResponse } from "@/types/pagination.type";
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from "@/utils/pagination.util";
 
+export type CourseFilters = { name?: string };
+
 export const createCourseModel = (db: Database) => {
   return {
     async get(
       studentId: string,
       page = DEFAULT_PAGE,
       limit = DEFAULT_PAGE_SIZE,
-      query?: string,
+      query: CourseFilters = {},
     ): Promise<PaginationResponse> {
       const offset = (page - 1) * limit;
 
       const conditions = [];
 
-      if (query) {
-        conditions.push(or(ilike(courses.name, `%${query}%`)));
+      if (query.name) {
+        conditions.push(ilike(courses.name, `%${query.name}%`));
       }
 
       const rows = await db
