@@ -1,13 +1,34 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import Navigation from "@/components/Navigation";
 
 vi.mock("next/navigation", () => ({
   usePathname: vi.fn(),
+}));
+
+// jsdom cannot navigate, so keep the link's onClick but block the default navigation.
+vi.mock("next/link", () => ({
+  default: ({
+    href,
+    onClick,
+    children,
+    ...props
+  }: ComponentProps<"a"> & { href: string }) => (
+    <a
+      href={href}
+      {...props}
+      onClick={(event) => {
+        onClick?.(event);
+        event.preventDefault();
+      }}
+    >
+      {children}
+    </a>
+  ),
 }));
 
 vi.mock("@clerk/nextjs", () => ({
