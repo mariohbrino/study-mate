@@ -5,7 +5,7 @@ import type { z } from "zod";
 
 import CourseContent from "@/components/courses/CourseContent";
 import ErrorCard from "@/components/ErrorCard";
-import Pagination from "@/components/pagination";
+import Pagination from "@/components/Pagination";
 import { paginationSchema } from "@/schemas/pagination.schema";
 import { Course } from "@/types/course.type";
 import { PaginationResponse } from "@/types/pagination.type";
