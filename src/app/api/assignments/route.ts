@@ -1,4 +1,3 @@
-
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
 import { database } from "@/services/database.service";
@@ -13,9 +12,7 @@ export async function GET(): Promise<Response> {
 
     const assignmentModel = createAssignmentModel(database());
 
-    const assignments = await assignmentModel.getSafe(
-      authenticatedStudent.id,
-    );
+    const assignments = await assignmentModel.getSafe(authenticatedStudent.id);
 
     return Response.json({ data: assignments });
   } catch (error) {

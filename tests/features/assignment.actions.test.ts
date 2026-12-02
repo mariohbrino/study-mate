@@ -1,4 +1,3 @@
-
 import { revalidatePath } from "next/cache";
 import {
   afterEach,
@@ -157,10 +156,7 @@ describe("Assignment Server Actions", () => {
 
       expect(result.success).toBe(true);
 
-      const updated = await assignmentModel.findById(
-        assignment.id,
-        student.id,
-      );
+      const updated = await assignmentModel.findById(assignment.id, student.id);
 
       expect(updated?.title).toBe("Updated assignment");
     });
@@ -179,10 +175,7 @@ describe("Assignment Server Actions", () => {
     it("rejects an empty update", async () => {
       await createAssignment();
 
-      const result = await updateAssignment(
-        authStudentId,
-        new FormData(),
-      );
+      const result = await updateAssignment(authStudentId, new FormData());
 
       expect(result.success).toBe(false);
     });

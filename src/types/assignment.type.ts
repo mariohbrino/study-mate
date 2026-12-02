@@ -1,4 +1,3 @@
-
 import type { assignments } from "@/database/schema";
 
 export type AssignmentStatus = "pending" | "in_progress" | "completed";

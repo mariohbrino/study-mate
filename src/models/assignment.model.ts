@@ -1,4 +1,3 @@
-
 import { and, eq, getTableColumns } from "drizzle-orm";
 
 import * as tables from "@/database/schema";

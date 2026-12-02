@@ -1,4 +1,3 @@
-
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
 import { database } from "@/services/database.service";
