@@ -9,6 +9,7 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 
+import { courses } from "@/database/schemas/courses.schema";
 import { students } from "@/database/schemas/students.schema";
 import type { AssignmentStatus } from "@/types/assignment.type";
 
@@ -21,7 +22,7 @@ export const assignments = pgTable(
     studentId: uuid("student_id").notNull(),
     title: varchar("title", { length: 255 }).notNull(),
     description: varchar("description", { length: 255 }).notNull(),
-    course: varchar("course", { length: 255 }).notNull(),
+    courseId: uuid("course_id").notNull(),
     dueAt: timestamp("due_at", { mode: "date" }).notNull().defaultNow(),
     status: varchar("status", { length: 255 })
       .$type<AssignmentStatus>()
@@ -35,6 +36,13 @@ export const assignments = pgTable(
       name: "assignments_student_id_fkey",
       columns: [table.studentId],
       foreignColumns: [students.id],
+    })
+      .onDelete("restrict")
+      .onUpdate("restrict"),
+    foreignKey({
+      name: "assignments_course_id_fkey",
+      columns: [table.courseId],
+      foreignColumns: [courses.id],
     })
       .onDelete("restrict")
       .onUpdate("restrict"),

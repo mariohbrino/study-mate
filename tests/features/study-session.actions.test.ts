@@ -6,6 +6,7 @@ import {
   updateStudySession,
 } from "@/actions/study-session.actions";
 import { createAssignmentModel } from "@/models/assignment.model";
+import { createCourseModel } from "@/models/course.model";
 import { createStudentModel } from "@/models/student.model";
 import { database } from "@/services/database.service";
 import type { Database } from "@/types/database.type";
@@ -14,6 +15,7 @@ import { authStudentId } from "@tests/utils/student.util";
 describe("study session server actions", () => {
   let client: Database;
   let studentModel: ReturnType<typeof createStudentModel>;
+  let courseModel: ReturnType<typeof createCourseModel>;
 
   const createAuthStudent = () =>
     studentModel.store({
@@ -29,6 +31,7 @@ describe("study session server actions", () => {
   beforeEach(async () => {
     await client.$client.query("BEGIN");
     studentModel = createStudentModel(client);
+    courseModel = createCourseModel(client);
     await createAuthStudent();
   });
 
@@ -75,14 +78,19 @@ describe("study session server actions", () => {
   });
 
   describe("assignment ownership", () => {
-    const createAssignment = async (studentId: string) =>
-      createAssignmentModel(client).store(studentId, {
+    const createAssignment = async (studentId: string) => {
+      const course = await courseModel.store(studentId, {
+        name: `Course ${crypto.randomUUID()}`,
+      });
+
+      return createAssignmentModel(client).store(studentId, {
         title: `Assignment ${crypto.randomUUID()}`,
         description: "Description",
-        course: "Course",
+        courseId: course.id,
         status: "pending",
         dueAt: new Date("2026-12-05T10:00:00.000Z"),
       });
+    };
 
     const createOtherStudentAssignment = async () => {
       const other = await studentModel.store({

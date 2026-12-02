@@ -42,14 +42,23 @@ describe("database client unit tests", () => {
       .values({ clerkId: "clerk-assignment-test-id", timezone: "UTC" })
       .returning({ id: students.id });
 
+    const [course] = await client
+      .insert(courses)
+      .values({
+        studentId: student.id,
+        name: "Test course",
+      })
+      .returning({ id: courses.id });
+
     const assignment = {
       studentId: student.id,
       title: "Test assignment",
       description: "Test assignment description",
-      course: "Test course",
+      courseId: course.id,
       status: "pending",
       dueAt: new Date(),
     } satisfies typeof assignments.$inferInsert;
+
     await client.insert(assignments).values(assignment);
 
     const result = await client
@@ -71,6 +80,7 @@ describe("database client unit tests", () => {
       title: "Test study session",
       durationMinutes: "60",
     } satisfies typeof studySessions.$inferInsert;
+
     await client.insert(studySessions).values(studySession);
 
     const result = await client
@@ -91,6 +101,7 @@ describe("database client unit tests", () => {
       studentId: student.id,
       name: "Test course",
     } satisfies typeof courses.$inferInsert;
+
     await client.insert(courses).values(course);
 
     const result = await client
