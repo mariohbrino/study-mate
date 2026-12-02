@@ -1,7 +1,10 @@
+import { z } from "zod";
+
 import type { courses } from "@/database/schemas/courses.schema";
+import { courseQuerySchema } from "@/schemas/course.schema";
 
 export type Course = typeof courses.$inferSelect;
 
-export type StoreCourseInput = typeof courses.$inferInsert;
+export type CourseField = "name";
 
-export type UpdateCourseInput = Partial<Pick<Course, "name">>;
+export type CourseQuery = z.output<typeof courseQuerySchema>;

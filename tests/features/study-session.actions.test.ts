@@ -9,11 +9,11 @@ import { createAssignmentModel } from "@/models/assignment.model";
 import { createStudentModel } from "@/models/student.model";
 import { database } from "@/services/database.service";
 import type { Database } from "@/types/database.type";
+import { authStudentId } from "@tests/utils/student.util";
 
 describe("study session server actions", () => {
   let client: Database;
   let studentModel: ReturnType<typeof createStudentModel>;
-  const authStudentId = "00000000-0000-4000-8000-000000000000";
 
   const createAuthStudent = () =>
     studentModel.store({
