@@ -1,3 +1,4 @@
+
 import { and, eq, getTableColumns } from "drizzle-orm";
 
 import * as tables from "@/database/schema";
@@ -7,11 +8,29 @@ import type {
 } from "@/types/assignment.type";
 import type { Database } from "@/types/database.type";
 
+const safeAssignmentColumns = {
+  id: tables.assignments.id,
+  title: tables.assignments.title,
+  description: tables.assignments.description,
+  courseId: tables.assignments.courseId,
+  dueAt: tables.assignments.dueAt,
+  status: tables.assignments.status,
+  createdAt: tables.assignments.createdAt,
+  updatedAt: tables.assignments.updatedAt,
+};
+
 export const createAssignmentModel = (db: Database) => {
   return {
     async get(studentId: string) {
       return db
         .select()
+        .from(tables.assignments)
+        .where(eq(tables.assignments.studentId, studentId));
+    },
+
+    async getSafe(studentId: string) {
+      return db
+        .select(safeAssignmentColumns)
         .from(tables.assignments)
         .where(eq(tables.assignments.studentId, studentId));
     },
@@ -40,6 +59,20 @@ export const createAssignmentModel = (db: Database) => {
     async findById(id: string, studentId: string) {
       const [assignment] = await db
         .select()
+        .from(tables.assignments)
+        .where(
+          and(
+            eq(tables.assignments.id, id),
+            eq(tables.assignments.studentId, studentId),
+          ),
+        );
+
+      return assignment ?? null;
+    },
+
+    async findByIdSafe(id: string, studentId: string) {
+      const [assignment] = await db
+        .select(safeAssignmentColumns)
         .from(tables.assignments)
         .where(
           and(

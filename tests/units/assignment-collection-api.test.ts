@@ -1,8 +1,10 @@
+
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GET } from "@/app/api/assignments/route";
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
+import { database } from "@/services/database.service";
 
 vi.mock("@/domains/student.domain", () => ({
   getAuthStudent: vi.fn(),
@@ -24,10 +26,9 @@ describe("GET /api/assignments", () => {
   const assignments = [
     {
       id: "00000000-0000-4000-8000-000000000002",
-      studentId: student.id,
       title: "Complete project",
       description: "Finish the project work",
-      course: "WDD430",
+      courseId: "00000000-0000-4000-8000-000000000003",
       dueAt: new Date("2026-12-01T10:00:00.000Z"),
       status: "pending",
       createdAt: new Date("2026-11-21T10:00:00.000Z"),
@@ -35,17 +36,18 @@ describe("GET /api/assignments", () => {
     },
   ];
 
-  const getAssignments = vi.fn();
+  const getSafe = vi.fn();
 
   beforeEach(() => {
     vi.clearAllMocks();
 
     vi.mocked(getAuthStudent).mockResolvedValue(student as never);
+    vi.mocked(database).mockReturnValue({} as never);
 
-    getAssignments.mockResolvedValue(assignments);
+    getSafe.mockResolvedValue(assignments);
 
     vi.mocked(createAssignmentModel).mockReturnValue({
-      get: getAssignments,
+      getSafe,
     } as never);
   });
 
@@ -56,12 +58,13 @@ describe("GET /api/assignments", () => {
     expect(response.status).toBe(200);
     expect(body.data).toHaveLength(1);
     expect(body.data[0].title).toBe("Complete project");
+    expect(body.data[0].courseId).toBe(assignments[0].courseId);
     expect(body.data[0]).not.toHaveProperty("studentId");
-    expect(getAssignments).toHaveBeenCalledWith(student.id);
+    expect(getSafe).toHaveBeenCalledWith(student.id);
   });
 
   it("returns an empty list when the student has no assignments", async () => {
-    getAssignments.mockResolvedValue([]);
+    getSafe.mockResolvedValue([]);
 
     const response = await GET();
     const body = await response.json();
@@ -82,7 +85,7 @@ describe("GET /api/assignments", () => {
   });
 
   it("returns 500 when assignment retrieval fails", async () => {
-    getAssignments.mockRejectedValue(new Error("Database error"));
+    getSafe.mockRejectedValue(new Error("Database error"));
 
     const response = await GET();
     const body = await response.json();

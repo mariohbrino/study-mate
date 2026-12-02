@@ -1,14 +1,7 @@
+
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
 import { database } from "@/services/database.service";
-import type { Assignment } from "@/types/assignment.type";
-
-const toSafeAssignment = (
-  assignment: Assignment,
-): Omit<Assignment, "studentId"> =>
-  Object.fromEntries(
-    Object.entries(assignment).filter(([key]) => key !== "studentId"),
-  ) as Omit<Assignment, "studentId">;
 
 export async function GET(): Promise<Response> {
   try {
@@ -20,11 +13,11 @@ export async function GET(): Promise<Response> {
 
     const assignmentModel = createAssignmentModel(database());
 
-    const assignments = await assignmentModel.get(authenticatedStudent.id);
+    const assignments = await assignmentModel.getSafe(
+      authenticatedStudent.id,
+    );
 
-    const safeAssignments = assignments.map(toSafeAssignment);
-
-    return Response.json({ data: safeAssignments });
+    return Response.json({ data: assignments });
   } catch (error) {
     console.error("Unable to retrieve assignments.", error);
 

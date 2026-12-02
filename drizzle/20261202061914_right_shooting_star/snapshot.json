@@ -1,0 +1,112 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "7614c96d-1247-46d8-b1e7-65690e3f36d9",
+  "prevIds": [
+    "b831a3d7-e233-41e6-9957-ac9bf63442fd"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "assignments",
+        "course_id"
+      ],
+      "writes": [
+        "s|col|public.assignments.course_id",
+        "n|col|public.assignments.course_id",
+        "e|col|public.assignments.course_id"
+      ],
+      "reads": [
+        "n|tbl|public.assignments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "assignments",
+        "course"
+      ],
+      "writes": [
+        "s|col|public.assignments.course",
+        "n|col|public.assignments.course",
+        "e|col|public.assignments.course"
+      ],
+      "reads": [
+        "n|tbl|public.assignments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assignments"
+      ],
+      "writes": [
+        "s|fk|public.assignments.assignments_course_id_fkey",
+        "n|fk|public.assignments.assignments_course_id_fkey",
+        "e|fk|public.assignments.assignments_course_id_fkey",
+        "n|con|public.assignments.assignments_course_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assignments",
+        "n|sch|public",
+        "n|tbl|public.courses",
+        "n|sch|public",
+        "n|col|public.assignments.course_id",
+        "n|col|public.courses.id",
+        "e|uniqueness|public.courses.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments",
+        "name": "course_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "assignments",
+        "name": "assignments_course_id_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "course_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "courses",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "RESTRICT",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"assignments\",\"course\"]"
+    }
+  ]
+}

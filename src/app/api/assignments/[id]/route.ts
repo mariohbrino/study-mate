@@ -1,24 +1,12 @@
+
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
-import { assignmentSearchParamsSchema } from "@/schemas/assignments.schema";
 import { database } from "@/services/database.service";
-import type { Assignment } from "@/types/assignment.type";
+import { getValidatedAssignmentParams } from "@/utils/assignment.util";
 
 type AssignmentRouteContext = {
   params: Promise<{ id: string }>;
 };
-
-const getValidatedParams = async (context: AssignmentRouteContext) => {
-  const { id } = await context.params;
-  return assignmentSearchParamsSchema.safeParse({ id });
-};
-
-const toSafeAssignment = (
-  assignment: Assignment,
-): Omit<Assignment, "studentId"> =>
-  Object.fromEntries(
-    Object.entries(assignment).filter(([key]) => key !== "studentId"),
-  ) as Omit<Assignment, "studentId">;
 
 export async function GET(
   _request: Request,
@@ -31,7 +19,7 @@ export async function GET(
       return Response.json({ error: "Unauthorized." }, { status: 401 });
     }
 
-    const validation = await getValidatedParams(context);
+    const validation = await getValidatedAssignmentParams(context.params);
 
     if (!validation.success) {
       return Response.json(
@@ -42,7 +30,7 @@ export async function GET(
 
     const assignmentModel = createAssignmentModel(database());
 
-    const assignment = await assignmentModel.findById(
+    const assignment = await assignmentModel.findByIdSafe(
       validation.data.id,
       authenticatedStudent.id,
     );
@@ -51,9 +39,7 @@ export async function GET(
       return Response.json({ error: "Assignment not found." }, { status: 404 });
     }
 
-    return Response.json({
-      data: toSafeAssignment(assignment),
-    });
+    return Response.json({ data: assignment });
   } catch (error) {
     console.error("Unable to retrieve the assignment.", error);
 

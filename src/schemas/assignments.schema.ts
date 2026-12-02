@@ -1,3 +1,4 @@
+
 import { z } from "zod";
 
 export const assignmentStatusSchema = z.enum([
@@ -9,7 +10,7 @@ export const assignmentStatusSchema = z.enum([
 export const assignmentFormSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(255),
   description: z.string().trim().min(1, "Description is required"),
-  course: z.string().trim().min(1, "Course is required").max(255),
+  courseId: z.uuid("A valid course is required."),
   dueAt: z.coerce.date({
     error: "A valid due date is required",
   }),

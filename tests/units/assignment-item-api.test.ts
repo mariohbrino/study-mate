@@ -1,8 +1,10 @@
+
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GET } from "@/app/api/assignments/[id]/route";
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
+import { database } from "@/services/database.service";
 
 vi.mock("@/domains/student.domain", () => ({
   getAuthStudent: vi.fn(),
@@ -25,30 +27,31 @@ describe("GET /api/assignments/[id]", () => {
 
   const assignment = {
     id: assignmentId,
-    studentId: student.id,
     title: "Complete project",
     description: "Finish the project work",
-    course: "WDD430",
+    courseId: "00000000-0000-4000-8000-000000000003",
     dueAt: new Date("2026-12-01T10:00:00.000Z"),
     status: "pending",
     createdAt: new Date("2026-11-21T10:00:00.000Z"),
     updatedAt: new Date("2026-11-21T10:00:00.000Z"),
   };
 
-  const findById = vi.fn();
-
   const createContext = (id: string) => ({
     params: Promise.resolve({ id }),
   });
+
+  const findByIdSafe = vi.fn();
 
   beforeEach(() => {
     vi.clearAllMocks();
 
     vi.mocked(getAuthStudent).mockResolvedValue(student as never);
-    findById.mockResolvedValue(assignment);
+    vi.mocked(database).mockReturnValue({} as never);
+
+    findByIdSafe.mockResolvedValue(assignment);
 
     vi.mocked(createAssignmentModel).mockReturnValue({
-      findById,
+      findByIdSafe,
     } as never);
   });
 
@@ -63,8 +66,9 @@ describe("GET /api/assignments/[id]", () => {
     expect(response.status).toBe(200);
     expect(body.data.id).toBe(assignmentId);
     expect(body.data.title).toBe("Complete project");
+    expect(body.data.courseId).toBe(assignment.courseId);
     expect(body.data).not.toHaveProperty("studentId");
-    expect(findById).toHaveBeenCalledWith(assignmentId, student.id);
+    expect(findByIdSafe).toHaveBeenCalledWith(assignmentId, student.id);
   });
 
   it("returns 401 when the user is not authenticated", async () => {
@@ -76,7 +80,7 @@ describe("GET /api/assignments/[id]", () => {
     );
 
     expect(response.status).toBe(401);
-    expect(findById).not.toHaveBeenCalled();
+    expect(createAssignmentModel).not.toHaveBeenCalled();
   });
 
   it("returns 400 when the assignment ID is invalid", async () => {
@@ -86,11 +90,11 @@ describe("GET /api/assignments/[id]", () => {
     );
 
     expect(response.status).toBe(400);
-    expect(findById).not.toHaveBeenCalled();
+    expect(createAssignmentModel).not.toHaveBeenCalled();
   });
 
   it("returns 404 when the assignment does not belong to the student or does not exist", async () => {
-    findById.mockResolvedValue(null);
+    findByIdSafe.mockResolvedValue(null);
 
     const response = await GET(
       new Request("http://localhost/api/assignments/" + assignmentId),
@@ -101,7 +105,7 @@ describe("GET /api/assignments/[id]", () => {
   });
 
   it("returns 500 when assignment retrieval fails", async () => {
-    findById.mockRejectedValue(new Error("Database error"));
+    findByIdSafe.mockRejectedValue(new Error("Database error"));
 
     const response = await GET(
       new Request("http://localhost/api/assignments/" + assignmentId),

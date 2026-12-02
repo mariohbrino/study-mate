@@ -1,9 +1,11 @@
+
 "use server";
 
 import { revalidatePath } from "next/cache";
 
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
+import { createCourseModel } from "@/models/course.model";
 import {
   assignmentFormSchema,
   assignmentSearchParamsSchema,
@@ -49,7 +51,21 @@ export async function storeAssignment(
       };
     }
 
-    const assignmentModel = createAssignmentModel(database());
+    const db = database();
+    const courseModel = createCourseModel(db);
+    const course = await courseModel.findById(
+      validated.data.courseId,
+      authStudent.id,
+    );
+
+    if (!course) {
+      return {
+        success: false,
+        error: "Invalid course selection.",
+      };
+    }
+
+    const assignmentModel = createAssignmentModel(db);
 
     const assignment = await assignmentModel.store(
       authStudent.id,
@@ -104,7 +120,24 @@ export async function updateAssignment(
       };
     }
 
-    const assignmentModel = createAssignmentModel(database());
+    const db = database();
+
+    if (validated.data.courseId) {
+      const courseModel = createCourseModel(db);
+      const course = await courseModel.findById(
+        validated.data.courseId,
+        authStudent.id,
+      );
+
+      if (!course) {
+        return {
+          success: false,
+          error: "Invalid course selection.",
+        };
+      }
+    }
+
+    const assignmentModel = createAssignmentModel(db);
 
     const assignment = await assignmentModel.update(
       params.data.id,

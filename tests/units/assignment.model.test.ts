@@ -1,6 +1,8 @@
+
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { createAssignmentModel } from "@/models/assignment.model";
+import { createCourseModel } from "@/models/course.model";
 import { createStudentModel } from "@/models/student.model";
 import { database } from "@/services/database.service";
 import type { UpdateAssignmentInput } from "@/types/assignment.type";
@@ -12,6 +14,7 @@ describe("assignment model unit tests", () => {
   let client: Database;
   let assignmentModel: ReturnType<typeof createAssignmentModel>;
   let studentModel: ReturnType<typeof createStudentModel>;
+  let courseModel: ReturnType<typeof createCourseModel>;
 
   const createStudent = async (clerkId: string) => {
     return studentModel.store({
@@ -20,14 +23,19 @@ describe("assignment model unit tests", () => {
     });
   };
 
+  const createCourse = async (studentId: string, name: string) => {
+    return courseModel.store(studentId, { name });
+  };
+
   const createAssignments = async () => {
     const student = await createStudent("clerk-create-test");
+    const course = await createCourse(student.id, "Course 1");
 
     const assignment = await assignmentModel.store(student.id, {
       title: "Assignment 1",
       description: "Description 1",
       status: "pending",
-      course: "Course 1",
+      courseId: course.id,
       dueAt: new Date(),
     });
 
@@ -35,7 +43,7 @@ describe("assignment model unit tests", () => {
       title: "Assignment 2",
       description: "Description 2",
       status: "pending",
-      course: "Course 1",
+      courseId: course.id,
       dueAt: new Date(),
     });
 
@@ -43,17 +51,18 @@ describe("assignment model unit tests", () => {
       title: "Assignment 3",
       description: "Description 3",
       status: "pending",
-      course: "Course 1",
+      courseId: course.id,
       dueAt: new Date(),
     });
 
-    return { student, assignment, assignment2, assignment3 };
+    return { student, course, assignment, assignment2, assignment3 };
   };
 
   beforeAll(() => {
     client = database();
     assignmentModel = createAssignmentModel(client);
     studentModel = createStudentModel(client);
+    courseModel = createCourseModel(client);
   });
 
   beforeEach(async () => {
@@ -76,12 +85,13 @@ describe("assignment model unit tests", () => {
       await createAssignments();
 
     const otherStudent = await createStudent("clerk-other-test");
+    const otherCourse = await createCourse(otherStudent.id, "Course 2");
 
     await assignmentModel.store(otherStudent.id, {
       title: "Other Student Assignment",
       description: "Another student's work",
       status: "pending",
-      course: "Course 2",
+      courseId: otherCourse.id,
       dueAt: new Date(),
     });
 
@@ -106,27 +116,30 @@ describe("assignment model unit tests", () => {
 
   it("should store a new assignment for the specified student", async () => {
     const student = await createStudent("clerk-store-test");
+    const course = await createCourse(student.id, "Course 1");
 
     const assignment = await assignmentModel.store(student.id, {
       title: "New Assignment",
       description: "New Description",
       status: "pending",
-      course: "Course 1",
+      courseId: course.id,
       dueAt: new Date(),
     });
 
     expect(assignment.studentId).toBe(student.id);
     expect(assignment.title).toBe("New Assignment");
+    expect(assignment.courseId).toBe(course.id);
   });
 
   it("should update an assignment belonging to the student", async () => {
     const { student, assignment } = await createAssignments();
+    const updatedCourse = await createCourse(student.id, "Updated Course");
 
     const data: UpdateAssignmentInput = {
       title: "Updated Assignment",
       description: "Updated Description",
       status: "completed",
-      course: "Updated Course",
+      courseId: updatedCourse.id,
       dueAt: new Date(),
     };
 
@@ -140,7 +153,7 @@ describe("assignment model unit tests", () => {
     expect(updated!.title).toBe("Updated Assignment");
     expect(updated!.description).toBe("Updated Description");
     expect(updated!.status).toBe("completed");
-    expect(updated!.course).toBe("Updated Course");
+    expect(updated!.courseId).toBe(updatedCourse.id);
     expect(updated!.studentId).toBe(student.id);
   });
 
@@ -229,7 +242,6 @@ describe("assignment model unit tests", () => {
       title: "Non-existing Update",
       description: "Non-existing Update",
       status: "completed",
-      course: "Non-existing Update",
       dueAt: new Date(),
     };
 

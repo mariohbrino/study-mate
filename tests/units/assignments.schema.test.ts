@@ -1,3 +1,4 @@
+
 import { describe, expect, it } from "vitest";
 
 import {
@@ -9,7 +10,7 @@ import {
 const validAssignment = {
   title: "Complete project",
   description: "Finish the project work",
-  course: "WDD430",
+  courseId: "00000000-0000-4000-8000-000000000001",
   dueAt: "2026-12-01T10:00:00.000Z",
   status: "pending",
 };
@@ -40,6 +41,15 @@ describe("assignment schemas", () => {
       assignmentFormSchema.safeParse({
         ...validAssignment,
         dueAt: "not-a-date",
+      }).success,
+    ).toBe(false);
+  });
+
+  it("rejects invalid course IDs", () => {
+    expect(
+      assignmentFormSchema.safeParse({
+        ...validAssignment,
+        courseId: "WDD430",
       }).success,
     ).toBe(false);
   });
