@@ -22,7 +22,7 @@ export default function StudySessionList({
       </p>
     );
   return (
-    <ul className="grid min-h-80 grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid min-h-80 grid-cols-1 content-start gap-4 md:grid-cols-2 lg:grid-cols-3">
       {sessions.map((session) => (
         <li
           key={session.id}
@@ -38,12 +38,12 @@ export default function StudySessionList({
               </span>
             </div>
             <p className="text-muted-foreground text-sm">{session.subject}</p>
-            <dl className="mt-2 grid grid-cols-2 gap-3 text-sm">
+            <dl className="mt-2 grid grid-cols-2 justify-items-start gap-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">Scheduled</dt>
                 <dd>{formatDate(session.scheduledAt)}</dd>
               </div>
-              <div>
+              <div className="justify-self-end">
                 <dt className="text-muted-foreground">Duration</dt>
                 <dd>{session.durationMinutes} min</dd>
               </div>
