@@ -62,7 +62,7 @@ export default async function StudySessionDetailsPage({ params }: Props) {
             {session.title}
           </h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center">
           <EditButton
             link={`/study-sessions/${session.id}/edit`}
             label="Edit study session"
