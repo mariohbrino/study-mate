@@ -1,10 +1,11 @@
+import { auth } from "@clerk/nextjs/server";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
 import CreateStudySessionForm from "@/components/study-sessions/CreateStudySession";
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
 import { database } from "@/services/database.service";
-import { auth } from "@clerk/nextjs/server";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
 export const metadata: Metadata = { title: "Create Study Session" };
 
