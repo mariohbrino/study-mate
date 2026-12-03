@@ -10,7 +10,6 @@ const navigationLinks = [
   { label: "Courses", href: "/courses", authRequired: true },
   { label: "Assignments", href: "/assignments", authRequired: true },
   { label: "Study Sessions", href: "/study-sessions", authRequired: true },
-  { label: "Study Planner", href: "/study-planner", authRequired: true },
 ];
 
 export default function Navigation() {
