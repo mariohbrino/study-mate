@@ -84,12 +84,25 @@ describe("GET /api/assignments", () => {
   });
 
   it("returns 500 when assignment retrieval fails", async () => {
-    getSafe.mockRejectedValue(new Error("Database error"));
+    const error = new Error("Database error");
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
 
-    const response = await GET();
-    const body = await response.json();
+    getSafe.mockRejectedValue(error);
 
-    expect(response.status).toBe(500);
-    expect(body.error).toBe("Unable to retrieve assignments.");
+    try {
+      const response = await GET();
+      const body = await response.json();
+
+      expect(response.status).toBe(500);
+      expect(body.error).toBe("Unable to retrieve assignments.");
+      expect(consoleError).toHaveBeenCalledExactlyOnceWith(
+        "Unable to retrieve assignments.",
+        error,
+      );
+    } finally {
+      consoleError.mockRestore();
+    }
   });
 });
