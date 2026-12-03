@@ -1,3 +1,8 @@
+import { auth } from "@clerk/nextjs/server";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
 import RemoveStudySession from "@/components/study-sessions/RemoveStudySession";
 import { EditButton } from "@/components/ui/EditButton";
 import { getAuthStudent } from "@/domains/student.domain";
@@ -5,10 +10,6 @@ import { createStudySessionModel } from "@/models/study-session.model";
 import { studySessionSearchParamsSchema } from "@/schemas/study-session.schema";
 import { database } from "@/services/database.service";
 import { formatDate } from "@/utils/data-format.util";
-import { auth } from "@clerk/nextjs/server";
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
 
 export const metadata: Metadata = { title: "Study Session Details" };
 type Props = { params: Promise<{ id: string }> };

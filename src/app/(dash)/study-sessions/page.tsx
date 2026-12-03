@@ -1,3 +1,9 @@
+import { auth } from "@clerk/nextjs/server";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+
 import ErrorCard from "@/components/ErrorCard";
 import Pagination from "@/components/Pagination";
 import StudySessionContent from "@/components/study-sessions/StudySessionContent";
@@ -7,11 +13,6 @@ import { createStudySessionModel } from "@/models/study-session.model";
 import { studySessionQuerySchema } from "@/schemas/study-session.schema";
 import { database } from "@/services/database.service";
 import { PAGINATION_LIMITS } from "@/utils/pagination.util";
-import { auth } from "@clerk/nextjs/server";
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 export const metadata: Metadata = { title: "Study Sessions" };
 type Props = {

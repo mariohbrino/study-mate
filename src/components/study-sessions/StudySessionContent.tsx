@@ -1,12 +1,13 @@
 "use client";
 
-import StudySessionList from "@/components/study-sessions/StudySessionList";
-import StudySessionTable from "@/components/study-sessions/StudySessionTable";
-import type { StudySession } from "@/types/study-session.type";
 import { clsx } from "clsx";
 import { ListIcon, TableIcon, type LucideIcon } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
+
+import StudySessionList from "@/components/study-sessions/StudySessionList";
+import StudySessionTable from "@/components/study-sessions/StudySessionTable";
+import type { StudySession } from "@/types/study-session.type";
 
 type View = "list" | "table";
 const views: { value: View; label: string; Icon: LucideIcon }[] = [
