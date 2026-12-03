@@ -104,13 +104,27 @@ describe("GET /api/assignments/[id]", () => {
   });
 
   it("returns 500 when assignment retrieval fails", async () => {
-    findByIdSafe.mockRejectedValue(new Error("Database error"));
+    const error = new Error("Database error");
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    findByIdSafe.mockRejectedValue(error);
 
-    const response = await GET(
-      new Request("http://localhost/api/assignments/" + assignmentId),
-      createContext(assignmentId),
-    );
+    try {
+      const response = await GET(
+        new Request("http://localhost/api/assignments/" + assignmentId),
+        createContext(assignmentId),
+      );
+      const body = await response.json();
 
-    expect(response.status).toBe(500);
+      expect(response.status).toBe(500);
+      expect(body.error).toBe("Unable to retrieve the assignment.");
+      expect(consoleError).toHaveBeenCalledExactlyOnceWith(
+        "Unable to retrieve the assignment.",
+        error,
+      );
+    } finally {
+      consoleError.mockRestore();
+    }
   });
 });
