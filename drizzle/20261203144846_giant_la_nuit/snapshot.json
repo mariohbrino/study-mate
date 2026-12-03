@@ -1,0 +1,101 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "34d96d0b-1ec8-4760-ae7e-8ab3852ad148",
+  "prevIds": [
+    "7614c96d-1247-46d8-b1e7-65690e3f36d9"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "study_sessions",
+        "status"
+      ],
+      "writes": [
+        "s|col|public.study_sessions.status",
+        "n|col|public.study_sessions.status",
+        "e|col|public.study_sessions.status"
+      ],
+      "reads": [
+        "n|tbl|public.study_sessions",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "study_sessions",
+        "subject"
+      ],
+      "writes": [
+        "s|colprop|public.study_sessions.subject.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.study_sessions",
+        "n|sch|public",
+        "n|col|public.study_sessions.subject"
+      ],
+      "sqlHash": "72e5e5aa22cd430f"
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "study_sessions"
+      ],
+      "writes": [
+        "s|ck|public.study_sessions.study_sessions_status_check",
+        "n|ck|public.study_sessions.study_sessions_status_check",
+        "e|ck|public.study_sessions.study_sessions_status_check",
+        "n|con|public.study_sessions.study_sessions_status_check"
+      ],
+      "reads": [
+        "n|tbl|public.study_sessions",
+        "n|sch|public",
+        "n|col|public.study_sessions.status"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "study_sessions",
+        "name": "status",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "study_sessions",
+        "name": "study_sessions_status_check",
+        "value": "\"status\" IN ('pending', 'in_progress', 'completed')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"study_sessions\",\"subject\"]",
+      "set": {
+        "notNull": true
+      }
+    }
+  ]
+}

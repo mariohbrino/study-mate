@@ -51,3 +51,4 @@ wheels/
 
 # Virtual environments
 .venv
+.clerk/

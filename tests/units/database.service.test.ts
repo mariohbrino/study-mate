@@ -78,6 +78,7 @@ describe("database client unit tests", () => {
     const studySession = {
       studentId: student.id,
       title: "Test study session",
+      subject: "Computer Science",
       durationMinutes: "60",
     } satisfies typeof studySessions.$inferInsert;
 

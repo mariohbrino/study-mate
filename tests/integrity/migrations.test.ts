@@ -8,7 +8,7 @@ describe("database migrations integrity tests", () => {
 
   beforeAll(async () => {
     client = await databaseClient();
-  });
+  }, 30_000);
 
   it("should have a valid database client", () => {
     expect(client).toBeDefined();
@@ -27,6 +27,25 @@ describe("database migrations integrity tests", () => {
   it("should have table study_sessions", async () => {
     const exists = await hasTable(client, "study_sessions");
     expect(exists).toBe(true);
+  });
+
+  it("should add a required status column with a pending default", async () => {
+    const result = await client.execute(
+      "SELECT is_nullable, column_default FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'study_sessions' AND column_name = 'status';",
+    );
+
+    expect(result.rows).toHaveLength(1);
+    expect(result.rows[0].is_nullable).toBe("NO");
+    expect(String(result.rows[0].column_default)).toContain("pending");
+  });
+
+  it("should make the study session subject required", async () => {
+    const result = await client.execute(
+      "SELECT is_nullable FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'study_sessions' AND column_name = 'subject';",
+    );
+
+    expect(result.rows).toHaveLength(1);
+    expect(result.rows[0].is_nullable).toBe("NO");
   });
 
   it("should have table courses", async () => {

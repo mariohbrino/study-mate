@@ -1,5 +1,13 @@
 import { z } from "zod";
 
+import { paginationSchema } from "@/schemas/pagination.schema";
+
+export const studySessionStatusSchema = z.enum([
+  "pending",
+  "in_progress",
+  "completed",
+]);
+
 const optionalAssignmentId = z.preprocess(
   (value: unknown) => (value === "" ? null : value),
   z.uuid().nullable().optional(),
@@ -16,12 +24,8 @@ export const studySessionListParamsSchema = z.object({
 export const studySessionFormSchema = z.object({
   assignmentId: optionalAssignmentId,
   title: z.string().trim().min(1, "Title is required.").max(200),
-  subject: z
-    .string()
-    .trim()
-    .max(120)
-    .optional()
-    .transform((value) => value || null),
+  subject: z.string().trim().min(1, "Subject is required.").max(120),
+  status: studySessionStatusSchema,
   scheduledAt: z
     .string()
     .trim()
@@ -39,7 +43,24 @@ export const studySessionUpdateFormSchema = studySessionFormSchema
     message: "At least one field must be provided.",
   });
 
+export const studySessionQuerySchema = paginationSchema({
+  search: z.string().trim().default(""),
+  assignmentId: z.preprocess(
+    (value: unknown) => (value === "" ? undefined : value),
+    z.uuid().optional(),
+  ),
+  status: z.preprocess(
+    (value: unknown) => (value === "" ? undefined : value),
+    studySessionStatusSchema.optional(),
+  ),
+  date: z.preprocess(
+    (value: unknown) => (value === "" ? undefined : value),
+    z.iso.date().optional(),
+  ),
+});
+
 export type StudySessionFormInput = z.infer<typeof studySessionFormSchema>;
 export type StudySessionUpdateFormInput = z.infer<
   typeof studySessionUpdateFormSchema
 >;
+export type StudySessionQuery = z.infer<typeof studySessionQuerySchema>;

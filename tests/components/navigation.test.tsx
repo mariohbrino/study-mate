@@ -52,9 +52,13 @@ describe("navigation component", () => {
   it("displays all navigation links", () => {
     render(<Navigation />);
 
+    const navigation = screen.getByRole("navigation", {
+      name: "Main navigation",
+    });
+    expect(navigation).toBeInTheDocument();
     expect(
-      screen.getByRole("navigation", { name: "Main navigation" }),
-    ).toBeInTheDocument();
+      within(navigation).getByRole("link", { name: "Study Sessions" }),
+    ).toHaveAttribute("href", "/study-sessions");
   });
 
   it("closes the mobile menu when clicking the Study Mate logo", async () => {
