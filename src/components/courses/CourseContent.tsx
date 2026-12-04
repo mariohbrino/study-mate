@@ -1,10 +1,8 @@
-"use client";
-
 import CourseList from "@/components/courses/CourseList";
 import CourseTable from "@/components/courses/CourseTable";
 import { SearchCourse } from "@/components/courses/SearchCourse";
 import { ViewMode } from "@/components/ui/ViewMode";
-import { Course } from "@/types/course.type";
+import type { Course } from "@/types/course.type";
 import type { DisplayMode } from "@/types/display-mode.type";
 
 type CourseContentProps = {

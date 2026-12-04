@@ -1,17 +1,20 @@
+"use client";
+
 import Link from "next/link";
 
 import { RemoveCourse } from "@/components/courses/RemoveCourse";
 import { EditButton } from "@/components/ui/EditButton";
-import { Course } from "@/types/course.type";
-import { formatDate } from "@/utils/data-format.util";
+import type { Course } from "@/types/course.type";
+
+type CourseListProps = {
+  courses: Course[];
+  actions?: boolean;
+};
 
 export default function CourseList({
   courses,
   actions = true,
-}: {
-  courses: Course[];
-  actions?: boolean;
-}) {
+}: CourseListProps) {
   if (courses.length === 0) {
     return (
       <p className="text-muted-foreground border-border rounded-lg border border-dashed p-8 text-center text-sm">
@@ -33,10 +36,7 @@ export default function CourseList({
                 {course.name}
               </h2>
               <p className="text-muted-foreground text-sm">
-                Created{" "}
-                <time dateTime={new Date(course.createdAt).toISOString()}>
-                  {formatDate(course.createdAt)}
-                </time>
+                Created {new Date(course.createdAt).toLocaleString()}
               </p>
             </section>
             <footer className="border-border bg-muted/30 flex flex-row items-center justify-between gap-4 border-t px-4 py-3">
