@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { RemoveAssignment } from "@/components/assignments/RemoveAssignment";
@@ -49,7 +50,17 @@ export default async function AssignmentDetailsPage({
 
   const details = [
     { label: "Description", value: assignment.description },
-    { label: "Course", value: course.name },
+    {
+      label: "Course",
+      value: (
+        <Link
+          href={`/courses/${course.id}`}
+          className="text-primary hover:underline"
+        >
+          {course.name}
+        </Link>
+      ),
+    },
     { label: "Status", value: assignment.status.replace("_", " ") },
     {
       label: "Due date",
@@ -79,7 +90,7 @@ export default async function AssignmentDetailsPage({
             {assignment.title}
           </h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center">
           <EditButton
             link={`/assignments/${assignment.id}/edit`}
             label="Edit assignment"
