@@ -79,7 +79,12 @@ export default async function StudySessionsPage({ searchParams }: Props) {
     <Suspense fallback={null}>
       <main className={MAIN}>
         <div className="flex items-center justify-between gap-4">
-          <h1 className="text-2xl font-bold">Study Sessions</h1>
+          <div>
+            <p className="text-muted-foreground text-sm font-medium tracking-wide uppercase">
+              Study Sessions Overview
+            </p>
+            <h1 className="text-2xl font-bold">Study Sessions</h1>
+          </div>
           <PrimaryLink href="/study-sessions/new">Create</PrimaryLink>
         </div>
         <StudySessionContent

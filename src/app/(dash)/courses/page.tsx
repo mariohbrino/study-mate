@@ -121,7 +121,12 @@ export default async function CoursesPage({ searchParams }: PageProps) {
     <Suspense fallback={null}>
       <main className={MAIN_CLASSES}>
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold">Courses</h1>
+          <div>
+            <p className="text-muted-foreground text-sm font-medium tracking-wide uppercase">
+              Courses Overview
+            </p>
+            <h1 className="text-2xl font-bold">Courses</h1>
+          </div>
           <PrimaryLink href="/courses/new">Create</PrimaryLink>
         </div>
         <div className="flex flex-col gap-4">
