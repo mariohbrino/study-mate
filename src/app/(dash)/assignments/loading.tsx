@@ -1,3 +1,4 @@
+import { FilterBarSkeleton } from "@/components/ui/FilterBarSkeleton";
 import { DEFAULT_PAGINATION_LIMIT } from "@/utils/pagination.util";
 
 export default function AssignmentsLoading() {
@@ -16,17 +17,11 @@ export default function AssignmentsLoading() {
         <div className="bg-card border-border h-10 w-40 animate-pulse rounded-md border" />
       </div>
       <div className="flex flex-col gap-4">
-        <div className="bg-card border-border grid gap-3 rounded-lg border p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
-          {Array.from({ length: 4 }, (_, index) => (
-            <div key={index} className="flex flex-col gap-1">
-              <div className="bg-muted-foreground/20 h-4 w-16 animate-pulse rounded" />
-              <div className="bg-muted-foreground/20 h-10 w-full animate-pulse rounded-md" />
-            </div>
-          ))}
-          <div className="flex items-end">
-            <div className="bg-muted-foreground/20 h-9 w-32 animate-pulse rounded-full" />
-          </div>
-        </div>
+        <FilterBarSkeleton
+          fields={4}
+          hasSubmit
+          className="sm:grid-cols-2 lg:grid-cols-5"
+        />
         <div className="flex justify-end">
           <div className="bg-card border-border h-10 w-24 animate-pulse rounded-lg border" />
         </div>

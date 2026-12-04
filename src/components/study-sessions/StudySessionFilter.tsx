@@ -1,6 +1,13 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
 
+import {
+  FilterBar,
+  FilterField,
+  FilterInput,
+  FilterSelect,
+} from "@/components/ui/FilterControls";
+
 export const StudySessionFilter = ({
   assignments,
 }: {
@@ -21,46 +28,46 @@ export const StudySessionFilter = ({
     300,
   );
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <input
-        type="search"
-        aria-label="Search study sessions"
-        placeholder="Search title or subject..."
-        defaultValue={params.get("search") ?? ""}
-        onChange={(event) => search(event.target.value)}
-        className="bg-background border-border rounded-md border p-2"
-      />
-      <select
-        aria-label="Filter by assignment"
-        value={params.get("assignmentId") ?? ""}
-        onChange={(event) => update("assignmentId", event.target.value)}
-        className="bg-background border-border rounded-md border p-2"
-      >
-        <option value="">All assignments</option>
-        {assignments.map((assignment) => (
-          <option key={assignment.id} value={assignment.id}>
-            {assignment.title}
-          </option>
-        ))}
-      </select>
-      <select
-        aria-label="Filter by status"
-        value={params.get("status") ?? ""}
-        onChange={(event) => update("status", event.target.value)}
-        className="bg-background border-border rounded-md border p-2"
-      >
-        <option value="">All statuses</option>
-        <option value="pending">Pending</option>
-        <option value="in_progress">In progress</option>
-        <option value="completed">Completed</option>
-      </select>
-      <input
-        type="date"
-        aria-label="Filter by scheduled date"
-        value={params.get("date") ?? ""}
-        onChange={(event) => update("date", event.target.value)}
-        className="bg-background border-border rounded-md border p-2"
-      />
-    </div>
+    <FilterBar className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <FilterField label="Search">
+        <FilterInput
+          type="search"
+          placeholder="Title or subject"
+          defaultValue={params.get("search") ?? ""}
+          onChange={(event) => search(event.target.value)}
+        />
+      </FilterField>
+      <FilterField label="Assignment">
+        <FilterSelect
+          value={params.get("assignmentId") ?? ""}
+          onChange={(event) => update("assignmentId", event.target.value)}
+        >
+          <option value="">All assignments</option>
+          {assignments.map((assignment) => (
+            <option key={assignment.id} value={assignment.id}>
+              {assignment.title}
+            </option>
+          ))}
+        </FilterSelect>
+      </FilterField>
+      <FilterField label="Status">
+        <FilterSelect
+          value={params.get("status") ?? ""}
+          onChange={(event) => update("status", event.target.value)}
+        >
+          <option value="">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="in_progress">In progress</option>
+          <option value="completed">Completed</option>
+        </FilterSelect>
+      </FilterField>
+      <FilterField label="Scheduled date">
+        <FilterInput
+          type="date"
+          value={params.get("date") ?? ""}
+          onChange={(event) => update("date", event.target.value)}
+        />
+      </FilterField>
+    </FilterBar>
   );
 };

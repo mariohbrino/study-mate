@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 
 import { storeAssignment, updateAssignment } from "@/actions/assignment.action";
+import { CONTROL_CLASS } from "@/components/ui/control-styles";
 import { FieldErrors } from "@/components/ui/FieldErrors";
 import { CancelLink, SubmitButton } from "@/components/ui/FormButtons";
 import type { Assignment, AssignmentField } from "@/types/assignment.type";
@@ -69,7 +70,7 @@ export default function AssignmentForm({
           }
           aria-invalid={Boolean(state.errors?.title)}
           aria-describedby="title-errors"
-          className="border-border bg-card text-card-foreground focus:ring-primary w-full rounded-md border px-3 py-2 shadow-sm transition focus:ring-2 focus:outline-none"
+          className={CONTROL_CLASS}
         />
         <FieldErrors id="title-errors" errors={state.errors?.title} />
       </div>
@@ -92,7 +93,7 @@ export default function AssignmentForm({
           }
           aria-invalid={Boolean(state.errors?.description)}
           aria-describedby="description-errors"
-          className="border-border bg-card text-card-foreground focus:ring-primary w-full resize-y rounded-md border px-3 py-2 shadow-sm transition focus:ring-2 focus:outline-none"
+          className={`${CONTROL_CLASS} resize-y`}
         />
         <FieldErrors
           id="description-errors"
@@ -117,7 +118,7 @@ export default function AssignmentForm({
             }
             aria-invalid={Boolean(state.errors?.courseId)}
             aria-describedby="courseId-errors"
-            className="border-border bg-card text-card-foreground focus:ring-primary w-full rounded-md border px-3 py-2 shadow-sm transition focus:ring-2 focus:outline-none"
+            className={CONTROL_CLASS}
           >
             <option value="">Select a course</option>
             {courses.map((course) => (
@@ -145,7 +146,7 @@ export default function AssignmentForm({
             }
             aria-invalid={Boolean(state.errors?.status)}
             aria-describedby="status-errors"
-            className="border-border bg-card text-card-foreground focus:ring-primary w-full rounded-md border px-3 py-2 shadow-sm transition focus:ring-2 focus:outline-none"
+            className={CONTROL_CLASS}
           >
             <option value="pending">Pending</option>
             <option value="in_progress">In progress</option>
@@ -175,7 +176,7 @@ export default function AssignmentForm({
           }
           aria-invalid={Boolean(state.errors?.dueAt)}
           aria-describedby="dueAt-errors"
-          className="border-border bg-card text-card-foreground focus:ring-primary w-full rounded-md border px-3 py-2 shadow-sm transition focus:ring-2 focus:outline-none"
+          className={CONTROL_CLASS}
         />
         <FieldErrors id="dueAt-errors" errors={state.errors?.dueAt} />
       </div>

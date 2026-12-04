@@ -1,3 +1,4 @@
+import { FilterBarSkeleton } from "@/components/ui/FilterBarSkeleton";
 import { DEFAULT_PAGINATION_LIMIT } from "@/utils/pagination.util";
 
 export default function StudySessionsLoading() {
@@ -16,14 +17,10 @@ export default function StudySessionsLoading() {
         <div className="bg-card border-border h-10 w-20 animate-pulse rounded-md border" />
       </div>
       <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {Array.from({ length: 4 }, (_, index) => (
-            <div
-              key={index}
-              className="bg-card border-border h-10 w-full animate-pulse rounded-md border"
-            />
-          ))}
-        </div>
+        <FilterBarSkeleton
+          fields={4}
+          className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+        />
         <div className="flex justify-end">
           <div className="bg-card border-border h-10 w-24 animate-pulse rounded-lg border" />
         </div>

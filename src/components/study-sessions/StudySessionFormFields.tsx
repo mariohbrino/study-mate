@@ -1,3 +1,4 @@
+import { CONTROL_CLASS } from "@/components/ui/control-styles";
 import { FieldErrors } from "@/components/ui/FieldErrors";
 import type { FormState } from "@/types/form-state.type";
 import type {
@@ -34,8 +35,7 @@ export default function StudySessionFormFields({
   session,
 }: Props) {
   const values = state.values;
-  const inputClass =
-    "border-border bg-card text-card-foreground focus:ring-primary w-full rounded-md border px-3 py-2 shadow-sm transition focus:ring-2 focus:outline-none";
+  const inputClass = CONTROL_CLASS;
   const labelClass = "text-sm font-medium";
   return (
     <>

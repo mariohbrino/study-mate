@@ -16,10 +16,8 @@ export default function CourseContent({
 }: CourseContentProps) {
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
-        <SearchCourse />
-        <ViewMode viewMode={viewMode} />
-      </div>
+      <SearchCourse />
+      <ViewMode viewMode={viewMode} />
       {viewMode === "list" ? (
         <CourseList courses={courses} />
       ) : (

@@ -1,3 +1,4 @@
+import { CONTROL_CLASS } from "@/components/ui/control-styles";
 import { FieldErrors } from "@/components/ui/FieldErrors";
 import type { FormState } from "@/types/form-state.type";
 
@@ -26,7 +27,7 @@ export const Field = ({
         type={type ?? "text"}
         defaultValue={state.values?.[field]}
         aria-describedby={`${field}-errors`}
-        className="border-border bg-card text-card-foreground focus:ring-primary w-full rounded-md border px-3 py-2 shadow-sm transition focus:ring-2 focus:outline-none"
+        className={CONTROL_CLASS}
       />
       <FieldErrors id={`${field}-errors`} errors={state.errors?.[field]} />
     </div>

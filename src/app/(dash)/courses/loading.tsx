@@ -1,3 +1,4 @@
+import { FilterBarSkeleton } from "@/components/ui/FilterBarSkeleton";
 import { DEFAULT_PAGINATION_LIMIT } from "@/utils/pagination.util";
 
 export default function Loading() {
@@ -15,9 +16,9 @@ export default function Loading() {
         </div>
         <div className="bg-card border-border h-10 w-20 animate-pulse rounded-md border" />
       </div>
-      <div className="flex items-center justify-between gap-3">
-        <div className="bg-card border-border h-10 w-full animate-pulse rounded-md border" />
-        <div className="bg-card border-border h-10 w-18 shrink-0 animate-pulse rounded-lg border" />
+      <FilterBarSkeleton fields={1} className="grid-cols-1" />
+      <div className="flex justify-end">
+        <div className="bg-card border-border h-10 w-24 animate-pulse rounded-lg border" />
       </div>
       <div className="min-h-80">
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
