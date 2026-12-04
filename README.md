@@ -21,6 +21,20 @@ A study companion application to help you manage and organize your study session
 npm install
 ```
 
+Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+Update `.env` for your setup:
+
+- **Local database:** If using a local database, set the database connection URL to your locally running database.
+- **Docker database:** If using a Docker database, start the database as described in [Docker](#docker) and use the connection settings from `.env.example`, adjusting them to match your Docker configuration if needed.
+- **Clerk:** Create an application in the [Clerk dashboard](https://dashboard.clerk.com/). Copy its test publishable key and secret key into the corresponding Clerk variables in `.env`, using the variable names in `.env.example`.
+
+Keep `.env` and your Clerk secret key private; do not commit them.
+
 ## Development
 
 To start the development server, run:
@@ -36,6 +50,53 @@ npm run lint
 npm run format
 npm run typecheck
 ```
+
+## API
+
+The API endpoints provide get entities, find by id, create, and edit operations for courses, assignments, and study sessions. The actions section below describes the corresponding functions for each operation.
+
+### Authentication
+
+- **Sign up:** `/sign-up`
+- **Sign in:** `/sign-in`
+
+### Courses Endpoints
+
+- **Get all courses:** `/courses`
+- **Get a specific course:** `/courses/:id`
+- **Create a new course:** `/courses/new`
+- **Edit a course:** `/courses/:id/edit`
+
+### Assignment Endpoints
+
+- **Get all assignments:** `/assignments`
+- **Get a specific assignment:** `/assignments/:id`
+- **Create a new assignment:** `/assignments/new`
+- **Edit an assignment:** `/assignments/:id/edit`
+
+### Study Sessions Endpoints
+
+- **Get all study sessions:** `/study-sessions`
+- **Get a specific study session:** `/study-sessions/:id`
+- **Create a new study session:** `/study-sessions/new`
+
+### Course Actions
+
+- **Store a course:** `storeCourse`
+- **Update a course:** `updateCourse`
+- **Remove a course:** `removeCourse`
+
+### Study Session Actions
+
+- **Store a study session:** `storeStudySession`
+- **Update a study session:** `updateStudySession`
+- **Remove a study session:** `removeStudySession`
+
+### Assignment Actions
+
+- **Store an assignment:** `storeAssignment`
+- **Update an assignment:** `updateAssignment`
+- **Remove an assignment:** `removeAssignment`
 
 ## Docker
 
