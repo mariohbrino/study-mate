@@ -64,7 +64,7 @@ export default function AssignmentTable({
                   )}
                 </td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center">
                     <EditButton
                       link={`/assignments/${assignment.id}/edit`}
                       label="Edit assignment"

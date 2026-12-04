@@ -67,7 +67,7 @@ export default function AssignmentList({
             >
               View assignment <span aria-hidden="true">&rarr;</span>
             </Link>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center">
               <EditButton
                 link={`/assignments/${assignment.id}/edit`}
                 label="Edit assignment"
