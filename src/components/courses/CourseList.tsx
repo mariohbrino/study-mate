@@ -32,7 +32,7 @@ export default function CourseList({
             className="bg-card group focus-visible:ring-primary border-border hover:border-primary/60 flex h-full flex-col overflow-hidden rounded-lg border shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:outline-none"
           >
             <section className="flex grow flex-col gap-1 p-4">
-              <h2 className="line-clamp-2 text-lg font-semibold wrap-break-word group-hover:underline">
+              <h2 className="line-clamp-2 text-lg font-semibold wrap-break-word">
                 {course.name}
               </h2>
               <p className="text-muted-foreground text-sm">

@@ -34,13 +34,8 @@ export default function AssignmentList({
         >
           <section className="flex grow flex-col gap-2 p-4">
             <div className="flex items-start justify-between gap-3">
-              <h2 className="line-clamp-2 text-lg font-semibold wrap-break-word group-hover:underline">
-                <Link
-                  className="focus-visible:ring-primary rounded-sm focus-visible:ring-2 focus-visible:outline-none"
-                  href={`/assignments/${assignment.id}`}
-                >
-                  {assignment.title}
-                </Link>
+              <h2 className="line-clamp-2 text-lg font-semibold wrap-break-word">
+                {assignment.title}
               </h2>
               <span className="bg-muted text-muted-foreground shrink-0 rounded-full px-2.5 py-1 text-xs font-medium">
                 {statusLabels[assignment.status]}
