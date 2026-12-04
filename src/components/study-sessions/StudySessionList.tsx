@@ -50,7 +50,7 @@ export default function StudySessionList({
           </section>
           <footer className="border-border bg-muted/30 flex items-center justify-between gap-3 border-t px-4 py-3">
             <Link
-              className="text-primary text-sm font-medium hover:underline"
+              className="text-foreground text-sm font-medium hover:underline"
               href={`/study-sessions/${session.id}`}
             >
               View session <span aria-hidden="true">→</span>

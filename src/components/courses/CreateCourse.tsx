@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
 
 import { storeCourse } from "@/actions/course.action";
 import { Field } from "@/components/ui/Field";
+import { CancelLink, SubmitButton } from "@/components/ui/FormButtons";
 import type { CourseField } from "@/types/course.type";
 import type { FormState } from "@/types/form-state.type";
 
@@ -42,24 +42,15 @@ export const CreateCourseForm = () => {
         <p
           role="alert"
           aria-live="polite"
-          className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300"
+          className="border-destructive bg-destructive/10 text-foreground rounded-md border px-3 py-2 text-sm"
         >
           {state.message}
         </p>
       )}
 
       <div className="border-border flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-end">
-        <Link
-          href="/courses"
-          className="border-border hover:bg-muted focus-visible:ring-ring flex items-center justify-center rounded-md border px-5 py-2 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-        >
-          Cancel
-        </Link>
-        <button
-          type="submit"
-          disabled={pending}
-          className="bg-primary text-primary-foreground focus-visible:ring-ring flex items-center justify-center gap-2 rounded-md px-5 py-2 font-medium transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <CancelLink href="/courses" />
+        <SubmitButton disabled={pending}>
           <span aria-label="submit-label">Create Course</span>
           {pending && (
             <svg
@@ -85,7 +76,7 @@ export const CreateCourseForm = () => {
               <path d="m4.9 4.9 2.9 2.9" />
             </svg>
           )}
-        </button>
+        </SubmitButton>
       </div>
     </form>
   );

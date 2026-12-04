@@ -5,6 +5,7 @@ import { useActionState, useState } from "react";
 
 import { storeAssignment, updateAssignment } from "@/actions/assignment.action";
 import { FieldErrors } from "@/components/ui/FieldErrors";
+import { CancelLink, SubmitButton } from "@/components/ui/FormButtons";
 import type { Assignment, AssignmentField } from "@/types/assignment.type";
 import type { Course } from "@/types/course.type";
 import type { FormState } from "@/types/form-state.type";
@@ -183,35 +184,26 @@ export default function AssignmentForm({
         <p
           role="alert"
           aria-live="polite"
-          className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300"
+          className="border-destructive bg-destructive/10 text-foreground rounded-md border px-3 py-2 text-sm"
         >
           {state.message}
         </p>
       )}
 
       <div className="border-border flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-end">
-        <Link
-          href="/assignments"
-          className="border-border hover:bg-muted focus-visible:ring-ring flex items-center justify-center rounded-md border px-5 py-2 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-        >
-          Cancel
-        </Link>
-        <button
-          type="submit"
-          disabled={pending || courses.length === 0}
-          className="bg-primary text-primary-foreground focus-visible:ring-ring flex items-center justify-center gap-2 rounded-md px-5 py-2 font-medium transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <CancelLink href="/assignments" />
+        <SubmitButton disabled={pending || courses.length === 0}>
           {pending
             ? "Saving..."
             : assignment
               ? "Save changes"
               : "Create assignment"}
-        </button>
+        </SubmitButton>
       </div>
       {courses.length === 0 && (
         <p className="text-muted-foreground text-sm">
           Create a{" "}
-          <Link className="text-primary underline" href="/courses/new">
+          <Link className="text-foreground underline" href="/courses/new">
             course
           </Link>{" "}
           before adding an assignment.

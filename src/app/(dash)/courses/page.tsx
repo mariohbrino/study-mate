@@ -1,12 +1,12 @@
 import { auth } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import Link from "next/link";
 import { Suspense } from "react";
 
 import CourseContent from "@/components/courses/CourseContent";
 import ErrorCard from "@/components/ErrorCard";
 import Pagination from "@/components/Pagination";
+import { PrimaryLink } from "@/components/ui/FormButtons";
 import { courseQuerySchema } from "@/schemas/course.schema";
 import type { Course, CourseQuery } from "@/types/course.type";
 import { PaginationResponse } from "@/types/pagination.type";
@@ -122,12 +122,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
       <main className={MAIN_CLASSES}>
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Courses</h1>
-          <Link
-            className="bg-foreground text-background hover:bg-foreground/85 focus-visible:ring-ring inline-flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-            href="/courses/new"
-          >
-            Create
-          </Link>
+          <PrimaryLink href="/courses/new">Create</PrimaryLink>
         </div>
         <div className="flex flex-col gap-4">
           <CourseContent courses={courses.data} viewMode={viewMode} />

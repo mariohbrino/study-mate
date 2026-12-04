@@ -20,32 +20,39 @@ The selected font is **Inter**.
 
 Inter will be used for headings, paragraphs, navigation, buttons, and other interface elements. JetBrains Mono can be used for code or technical text.
 
-## 3. Light Mode Colors
+## 3. Colors
 
-The light theme uses a near-white background, dark text, and violet accents.
+The light theme uses a near-white background, dark text, and violet accents. The dark theme uses dark backgrounds with light text and keeps the violet accents. The `.dark` class holds the dark variables.
 
-| Variable             | Purpose                            |
-| -------------------- | ---------------------------------- |
-| `--background`       | Main page background               |
-| `--foreground`       | Main text color                    |
-| `--card`             | Cards and content sections         |
-| `--primary`          | Main buttons and important actions |
-| `--secondary`        | Secondary interface elements       |
-| `--muted`            | Subtle backgrounds                 |
-| `--muted-foreground` | Supporting text                    |
-| `--accent`           | Highlighted elements               |
-| `--border`           | Borders and separators             |
-| `--input`            | Form input borders                 |
-| `--ring`             | Focus indicators                   |
-| `--destructive`      | Error or destructive actions       |
+| Variable                   | Light     | Dark      | Purpose                            |
+| -------------------------- | --------- | --------- | ---------------------------------- |
+| `--background`             | `#fbfbfb` | `#101011` | Main page background               |
+| `--foreground`             | `#1b1b1b` | `#e3e4e6` | Main text color                    |
+| `--card`                   | `#ffffff` | `#17181a` | Cards and content sections         |
+| `--card-foreground`        | `#1b1b1b` | `#e3e4e6` | Text on cards                      |
+| `--primary`                | `#6e78d5` | `#e6e6e6` | Main buttons and important actions |
+| `--primary-foreground`     | `#101011` | `#101011` | Text on primary                    |
+| `--secondary`              | `#1b1b1b` | `#7987e1` | Secondary interface elements       |
+| `--secondary-foreground`   | `#fbfbfb` | `#101011` | Text on secondary                  |
+| `--muted`                  | `#ececef` | `#141415` | Subtle backgrounds                 |
+| `--muted-foreground`       | `#474950` | `#b4b5b9` | Supporting text                    |
+| `--accent`                 | `#d9dcea` | `#303549` | Highlighted elements               |
+| `--accent-foreground`      | `#000000` | `#e3e4e6` | Text on accent                     |
+| `--border`                 | `#d9dae0` | `#34363b` | Borders and separators             |
+| `--input`                  | `#d9dae0` | `#34363b` | Form input borders                 |
+| `--ring`                   | `#6f6d6d` | `#7987e1` | Focus indicators                   |
+| `--destructive`            | `#9a6410` | `#e0ae55` | Error or destructive actions       |
+| `--destructive-foreground` | `#ffffff` | `#101011` | Text on destructive                |
 
-## 4. Dark Mode Colors
+## 4. Accessibility
 
-The dark theme uses dark backgrounds with light text. It also uses violet accents to maintain consistency with light mode.
+- `--primary` is used for fills, not for small text in light mode.
 
-The `.dark` class will contain the dark theme variables so the application can switch between light and dark appearances.
+## 5. Scope
 
-## 5. Design Guidelines
+All app pages and shared components use the theme variables. The landing page (`src/app/page.tsx`) is promotional and may use additional colors.
+
+## 6. Design Guidelines
 
 - Use the primary color for important buttons and actions.
 - Use neutral backgrounds to keep the interface clean.
@@ -53,12 +60,11 @@ The `.dark` class will contain the dark theme variables so the application can s
 - Keep text readable in both light and dark modes.
 - Use borders to separate sections without making the interface crowded.
 - Maintain consistent colors across all pages.
-- Check text and background contrast when implementing the theme.
 
-## 6. Theme Reference
+## 7. Theme Reference
 
 The color values and design structure are based on the Linear theme from Shadcnblocks.
 
 **Reference:** https://www.shadcnblocks.com/theme/linear
 
-**Note:** This document records the proposed theme selection and design guidelines. The actual CSS variables will be implemented in the application's global stylesheet as part of the dark and light theme implementation.
+**Note:** The CSS variables are implemented in `src/app/globals.css`.

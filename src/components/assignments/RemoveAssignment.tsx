@@ -38,7 +38,7 @@ export function RemoveAssignment({ id }: { id: string }) {
         aria-label="Remove assignment"
         type="submit"
         disabled={pending}
-        className="flex cursor-pointer flex-row items-center gap-2 rounded-r-2xl bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-700/80 disabled:cursor-not-allowed disabled:bg-red-700/50"
+        className="bg-destructive text-destructive-foreground flex cursor-pointer flex-row items-center gap-2 rounded-r-2xl px-4 py-2 text-sm font-medium hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:brightness-110"
       >
         <Trash2 aria-hidden="true" className="size-4" />
         {pending && (

@@ -32,7 +32,7 @@ export default function Navigation({
   const avatarPlaceholder = (
     <span
       aria-hidden="true"
-      className="size-7 rounded-full bg-zinc-200 motion-safe:animate-pulse dark:bg-zinc-800"
+      className="bg-accent size-7 rounded-full motion-safe:animate-pulse"
     />
   );
 
@@ -41,18 +41,18 @@ export default function Navigation({
 
     return `${linkStyles} ${
       isActive
-        ? "bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white"
-        : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+        ? "bg-accent text-accent-foreground"
+        : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
     }`;
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
+    <header className="border-border bg-background/95 sticky top-0 z-50 border-b backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <div className="flex items-center gap-6 lg:gap-12">
           <Link
             href="/"
-            className="text-xl font-bold tracking-tight text-zinc-950 dark:text-white"
+            className="text-foreground text-xl font-bold tracking-tight"
             onClick={() => setMenuOpen(false)}
           >
             Study Mate
@@ -110,7 +110,7 @@ export default function Navigation({
 
           <button
             type="button"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg p-2 text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 md:hidden dark:text-zinc-200 dark:hover:bg-zinc-800"
+            className="text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-ring inline-flex size-11 shrink-0 items-center justify-center rounded-lg p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden"
             aria-label={
               menuOpen ? "Close navigation menu" : "Open navigation menu"
             }
@@ -119,7 +119,7 @@ export default function Navigation({
             onClick={() => setMenuOpen(!menuOpen)}
           >
             <span
-              className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-lg border border-zinc-200 p-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              className="border-border text-foreground inline-flex size-9.5 shrink-0 items-center justify-center rounded-lg border p-2 text-sm font-medium transition-colors"
               aria-hidden="true"
             >
               {menuOpen ? <XIcon /> : <MenuIcon />}
@@ -132,7 +132,7 @@ export default function Navigation({
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="flex flex-col gap-2 border-t border-zinc-200 px-6 py-4 md:hidden dark:border-zinc-800"
+          className="border-border flex flex-col gap-2 border-t px-6 py-4 md:hidden"
         >
           {navigationLinks.map((link) =>
             !link.authRequired || (link.authRequired && isSignedIn) ? (

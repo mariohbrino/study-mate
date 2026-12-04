@@ -21,7 +21,7 @@ export default function RemoveStudySession({ id }: { id: string }) {
       <button
         aria-label="Remove study session"
         type="submit"
-        className="flex cursor-pointer flex-row items-center gap-2 rounded-r-2xl bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-700/80 disabled:cursor-not-allowed disabled:bg-red-700/50"
+        className="bg-destructive text-destructive-foreground flex cursor-pointer flex-row items-center gap-2 rounded-r-2xl px-4 py-2 text-sm font-medium hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:brightness-110"
         disabled={pending}
       >
         <Trash2Icon aria-hidden="true" className="size-4" />
@@ -32,7 +32,7 @@ export default function RemoveStudySession({ id }: { id: string }) {
       {state?.error && !pending && showError && (
         <div
           role="alert"
-          className="bg-background absolute right-0 bottom-full z-50 mb-2 flex w-max max-w-72 items-start gap-3 rounded-md px-3 py-2 text-sm text-white shadow-lg"
+          className="bg-foreground text-background absolute right-0 bottom-full z-50 mb-2 flex w-max max-w-72 items-start gap-3 rounded-md px-3 py-2 text-sm shadow-lg"
         >
           <p className="flex-1">{state.error}</p>
 

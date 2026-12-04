@@ -2,12 +2,12 @@
 
 import { updateStudySession } from "@/actions/study-session.actions";
 import StudySessionFormFields from "@/components/study-sessions/StudySessionFormFields";
+import { CancelLink, SubmitButton } from "@/components/ui/FormButtons";
 import type { FormState } from "@/types/form-state.type";
 import type {
   StudySession,
   StudySessionField,
 } from "@/types/study-session.type";
-import Link from "next/link";
 import { useActionState } from "react";
 
 const initialState: FormState<StudySessionField> = {};
@@ -46,25 +46,16 @@ export default function EditStudySessionForm({
         <p
           role="alert"
           aria-live="polite"
-          className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300"
+          className="border-destructive bg-destructive/10 text-foreground rounded-md border px-3 py-2 text-sm"
         >
           {state.message}
         </p>
       )}
       <div className="border-border flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-end">
-        <Link
-          href={`/study-sessions/${session.id}`}
-          className="border-border hover:bg-muted focus-visible:ring-ring flex items-center justify-center rounded-md border px-5 py-2 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-        >
-          Cancel
-        </Link>
-        <button
-          type="submit"
-          disabled={pending}
-          className="bg-primary text-primary-foreground focus-visible:ring-ring rounded-md px-5 py-2 font-medium hover:opacity-90 focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <CancelLink href={`/study-sessions/${session.id}`} />
+        <SubmitButton disabled={pending}>
           {pending ? "Saving..." : "Save changes"}
-        </button>
+        </SubmitButton>
       </div>
     </form>
   );

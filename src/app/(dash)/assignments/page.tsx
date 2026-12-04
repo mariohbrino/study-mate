@@ -1,12 +1,12 @@
 import { auth } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import AssignmentContent from "@/components/assignments/AssignmentContent";
 import AssignmentList from "@/components/assignments/AssignmentList";
 import AssignmentTable from "@/components/assignments/AssignmentTable";
 import ErrorCard from "@/components/ErrorCard";
 import Pagination from "@/components/Pagination";
+import { PrimaryLink } from "@/components/ui/FormButtons";
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
 import { createCourseModel } from "@/models/course.model";
@@ -126,12 +126,7 @@ export default async function AssignmentsPage({
           </p>
           <h1 className="text-2xl font-bold">Assignments</h1>
         </div>
-        <Link
-          className="bg-foreground text-background hover:bg-foreground/85 focus-visible:ring-ring inline-flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-          href="/assignments/new"
-        >
-          Create assignment
-        </Link>
+        <PrimaryLink href="/assignments/new">Create assignment</PrimaryLink>
       </div>
       <AssignmentContent
         list={<AssignmentList assignments={pageAssignments} />}

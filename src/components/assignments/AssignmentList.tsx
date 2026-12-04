@@ -34,7 +34,7 @@ export default function AssignmentList({
         >
           <section className="flex grow flex-col gap-2 p-4">
             <div className="flex items-start justify-between gap-3">
-              <h2 className="group-hover:text-primary line-clamp-2 text-lg font-semibold wrap-break-word">
+              <h2 className="line-clamp-2 text-lg font-semibold wrap-break-word group-hover:underline">
                 <Link
                   className="focus-visible:ring-primary rounded-sm focus-visible:ring-2 focus-visible:outline-none"
                   href={`/assignments/${assignment.id}`}
@@ -56,7 +56,7 @@ export default function AssignmentList({
           </section>
           <footer className="border-border bg-muted/30 flex items-center justify-between gap-4 border-t px-4 py-3">
             <Link
-              className="text-primary focus-visible:ring-primary rounded-sm text-sm font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
+              className="text-foreground focus-visible:ring-ring rounded-sm text-sm font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
               href={`/assignments/${assignment.id}`}
             >
               View assignment <span aria-hidden="true">&rarr;</span>

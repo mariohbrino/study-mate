@@ -55,7 +55,7 @@ export default async function AssignmentDetailsPage({
       value: (
         <Link
           href={`/courses/${course.id}`}
-          className="text-primary hover:underline"
+          className="text-foreground underline"
         >
           {course.name}
         </Link>

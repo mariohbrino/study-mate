@@ -93,7 +93,7 @@ export default async function StudySessionDetailsPage({ params }: Props) {
               </dt>
               <dd>
                 <Link
-                  className="text-primary hover:underline"
+                  className="text-foreground underline"
                   href={`/assignments/${session.assignmentId}`}
                 >
                   View related assignment

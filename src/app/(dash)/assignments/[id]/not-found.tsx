@@ -8,7 +8,7 @@ export default function AssignmentNotFound() {
         The assignment may have been removed or you may not have access to it.
       </p>
       <Link
-        className="text-primary mt-4 inline-flex font-medium hover:underline"
+        className="text-foreground mt-4 inline-flex font-medium hover:underline"
         href="/assignments"
       >
         Back to assignments
