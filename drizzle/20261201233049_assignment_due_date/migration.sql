@@ -1,1 +1,0 @@
-ALTER TABLE "assignments" ALTER COLUMN "due_date" SET DATA TYPE date USING "due_date"::date;

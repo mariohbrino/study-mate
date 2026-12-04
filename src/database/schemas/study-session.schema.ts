@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  check,
   foreignKey,
   pgTable,
   timestamp,
@@ -10,6 +11,7 @@ import {
 
 import { assignments } from "@/database/schemas/assignments.schema";
 import { students } from "@/database/schemas/students.schema";
+import type { StudySessionStatus } from "@/types/study-session.type";
 
 export const studySessions = pgTable(
   "study_sessions",
@@ -20,7 +22,11 @@ export const studySessions = pgTable(
     studentId: uuid("student_id").notNull(),
     assignmentId: uuid("assignment_id"),
     title: varchar("title", { length: 200 }).notNull(),
-    subject: varchar("subject", { length: 120 }),
+    subject: varchar("subject", { length: 120 }).notNull(),
+    status: varchar("status", { length: 255 })
+      .$type<StudySessionStatus>()
+      .notNull()
+      .default("pending"),
     scheduledAt: timestamp("scheduled_at", { mode: "date" })
       .notNull()
       .defaultNow(),
@@ -30,6 +36,10 @@ export const studySessions = pgTable(
   },
   (table) => [
     uniqueIndex("study_sessions_title_key").on(table.title, table.studentId),
+    check(
+      "study_sessions_status_check",
+      sql`${table.status} IN ('pending', 'in_progress', 'completed')`,
+    ),
     foreignKey({
       name: "study_sessions_student_id_fkey",
       columns: [table.studentId],

@@ -53,8 +53,8 @@ export default async function AssignmentDetailsPage({
     { label: "Status", value: assignment.status.replace("_", " ") },
     {
       label: "Due date",
-      value: formatCalendarDate(assignment.dueDate),
-      dateTime: `${assignment.dueDate}T00:00:00.000Z`,
+      value: formatCalendarDate(assignment.dueAt.toISOString().slice(0, 10)),
+      dateTime: assignment.dueAt.toISOString(),
     },
     {
       label: "Created",

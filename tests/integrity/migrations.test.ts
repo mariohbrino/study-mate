@@ -29,17 +29,36 @@ describe("database migrations integrity tests", () => {
     expect(exists).toBe(true);
   });
 
+  it("should add a required status column with a pending default", async () => {
+    const result = await client.execute(
+      "SELECT is_nullable, column_default FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'study_sessions' AND column_name = 'status';",
+    );
+
+    expect(result.rows).toHaveLength(1);
+    expect(result.rows[0].is_nullable).toBe("NO");
+    expect(String(result.rows[0].column_default)).toContain("pending");
+  });
+
+  it("should make the study session subject required", async () => {
+    const result = await client.execute(
+      "SELECT is_nullable FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'study_sessions' AND column_name = 'subject';",
+    );
+
+    expect(result.rows).toHaveLength(1);
+    expect(result.rows[0].is_nullable).toBe("NO");
+  });
+
   it("should have table courses", async () => {
     const exists = await hasTable(client, "courses");
     expect(exists).toBe(true);
   });
 
-  it("should store due dates as dates and reference courses by ID", async () => {
+  it("should store due dates as timestamps and reference courses by ID", async () => {
     const columns = await client.$client.query(
       `SELECT column_name, data_type
        FROM information_schema.columns
        WHERE table_name = 'assignments'
-         AND column_name IN ('course_id', 'due_date')`,
+         AND column_name IN ('course_id', 'due_at')`,
     );
 
     expect(columns.rows).toContainEqual({
@@ -47,8 +66,8 @@ describe("database migrations integrity tests", () => {
       data_type: "uuid",
     });
     expect(columns.rows).toContainEqual({
-      column_name: "due_date",
-      data_type: "date",
+      column_name: "due_at",
+      data_type: "timestamp without time zone",
     });
 
     const foreignKeys = await client.$client.query(

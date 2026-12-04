@@ -81,14 +81,17 @@ export default async function AssignmentsPage({
       if (query.status && assignment.status !== query.status) {
         return false;
       }
-      if (query.dueDate && assignment.dueDate !== query.dueDate) {
+      if (
+        query.dueDate &&
+        assignment.dueAt.toISOString().slice(0, 10) !== query.dueDate
+      ) {
         return false;
       }
       return true;
     })
     .sort(
       (first, second) =>
-        first.dueDate.localeCompare(second.dueDate) ||
+        first.dueAt.getTime() - second.dueAt.getTime() ||
         first.title.localeCompare(second.title),
     );
   const total = filteredAssignments.length;

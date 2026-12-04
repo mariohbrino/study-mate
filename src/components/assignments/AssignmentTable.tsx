@@ -59,7 +59,9 @@ export default function AssignmentTable({
                   {assignment.status.replace("_", " ")}
                 </td>
                 <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
-                  {formatCalendarDate(assignment.dueDate)}
+                  {formatCalendarDate(
+                    assignment.dueAt.toISOString().slice(0, 10),
+                  )}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1">

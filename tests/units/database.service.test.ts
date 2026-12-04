@@ -53,8 +53,9 @@ describe("database client unit tests", () => {
       description: "Test assignment description",
       courseId: course.id,
       status: "pending",
-      dueDate: "2026-12-10",
+      dueAt: new Date("2026-12-10T00:00:00.000Z"),
     } satisfies typeof assignments.$inferInsert;
+
     await client.insert(assignments).values(assignment);
 
     const result = await client
@@ -74,8 +75,10 @@ describe("database client unit tests", () => {
     const studySession = {
       studentId: student.id,
       title: "Test study session",
+      subject: "Computer Science",
       durationMinutes: "60",
     } satisfies typeof studySessions.$inferInsert;
+
     await client.insert(studySessions).values(studySession);
 
     const result = await client
@@ -96,6 +99,7 @@ describe("database client unit tests", () => {
       studentId: student.id,
       name: "Test course",
     } satisfies typeof courses.$inferInsert;
+
     await client.insert(courses).values(course);
 
     const result = await client

@@ -14,6 +14,11 @@ import {
   storeAssignment,
   updateAssignment,
 } from "@/actions/assignment.action";
+import {
+  removeAssignment as removeAssignmentResult,
+  storeAssignment as storeAssignmentResult,
+  updateAssignment as updateAssignmentResult,
+} from "@/actions/assignment.actions";
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
 import { createCourseModel } from "@/models/course.model";
@@ -27,6 +32,9 @@ vi.mock("next/navigation", () => ({
   redirect: vi.fn((path: string) => {
     throw new Error(`NEXT_REDIRECT:${path}`);
   }),
+}));
+vi.mock("@/domains/student.domain", () => ({
+  getAuthStudent: vi.fn(),
 }));
 
 describe("assignment server actions", () => {
@@ -44,15 +52,17 @@ describe("assignment server actions", () => {
 
   beforeEach(async () => {
     await client.$client.query("BEGIN");
-    await studentModel.store({
+    const student = await studentModel.store({
       id: authStudentId,
       clerkId: `assignment-action-${crypto.randomUUID()}`,
       timezone: "UTC",
     });
+    vi.mocked(getAuthStudent).mockResolvedValue(student);
   });
 
   afterEach(async () => {
     await client.$client.query("ROLLBACK");
+    vi.clearAllMocks();
   });
 
   const createCourse = (studentId: string, name = "Test course") =>
@@ -60,21 +70,27 @@ describe("assignment server actions", () => {
       name: `${name} ${crypto.randomUUID()}`,
     });
 
-  const assignmentFormData = (courseId: string, title = "Assignment title") => {
+  const createFormData = (values: Record<string, string>) => {
     const formData = new FormData();
-    formData.set("title", title);
-    formData.set("description", "Assignment description");
-    formData.set("status", "pending");
-    formData.set("courseId", courseId);
-    formData.set("dueDate", "2026-12-10");
+    for (const [key, value] of Object.entries(values)) {
+      formData.set(key, value);
+    }
     return formData;
   };
 
-  it("creates an assignment for a course owned by the student", async () => {
+  const formValues = (courseId: string, title = "Assignment title") => ({
+    title,
+    description: "Assignment description",
+    status: "pending",
+    courseId,
+    dueAt: "2026-12-10",
+  });
+
+  it("creates an assignment for an owned course and redirects", async () => {
     const course = await createCourse(authStudentId);
 
     await expect(
-      storeAssignment({}, assignmentFormData(course.id)),
+      storeAssignment({}, createFormData(formValues(course.id))),
     ).rejects.toThrow("NEXT_REDIRECT:/assignments");
 
     const [assignment] = await assignmentModel.get(authStudentId);
@@ -92,7 +108,7 @@ describe("assignment server actions", () => {
 
     const result = await storeAssignment(
       {},
-      assignmentFormData(foreignCourse.id),
+      createFormData(formValues(foreignCourse.id)),
     );
 
     expect(result.errors?.courseId).toEqual([
@@ -101,7 +117,7 @@ describe("assignment server actions", () => {
     expect(await assignmentModel.get(authStudentId)).toHaveLength(0);
   });
 
-  it("preserves submitted values and returns field errors", async () => {
+  it("preserves values and returns field errors for invalid form data", async () => {
     const result = await storeAssignment({}, new FormData());
 
     expect(result.values).toEqual({
@@ -109,7 +125,7 @@ describe("assignment server actions", () => {
       description: "",
       status: "",
       courseId: "",
-      dueDate: "",
+      dueAt: "",
     });
     expect(result.errors?.title).toEqual(["Title is required."]);
     expect(result.errors?.description).toEqual(["Description is required."]);
@@ -123,15 +139,14 @@ describe("assignment server actions", () => {
       description: "Existing description",
       status: "pending",
       courseId: course.id,
-      dueDate: "2026-12-10",
+      dueAt: new Date("2026-12-10T00:00:00.000Z"),
     });
-    const updateData = assignmentFormData(
-      updatedCourse.id,
-      "Updated assignment",
+    const updateData = createFormData(
+      formValues(updatedCourse.id, "Updated assignment"),
     );
     updateData.set("description", "Updated description");
     updateData.set("status", "completed");
-    updateData.set("dueDate", "2026-12-15");
+    updateData.set("dueAt", "2026-12-15");
 
     await expect(
       updateAssignment({}, assignment.id, updateData),
@@ -146,7 +161,7 @@ describe("assignment server actions", () => {
         description: "Updated description",
         status: "completed",
         courseId: updatedCourse.id,
-        dueDate: "2026-12-15",
+        dueAt: new Date("2026-12-15T00:00:00.000Z"),
       }),
     );
 
@@ -158,7 +173,7 @@ describe("assignment server actions", () => {
     const wrongCourseUpdate = await updateAssignment(
       {},
       assignment.id,
-      assignmentFormData(otherCourse.id, "Updated assignment"),
+      createFormData(formValues(otherCourse.id, "Updated assignment")),
     );
     expect(wrongCourseUpdate.errors?.courseId).toEqual([
       "Select a course that belongs to your account.",
@@ -169,7 +184,7 @@ describe("assignment server actions", () => {
       description: "Foreign description",
       status: "pending",
       courseId: otherCourse.id,
-      dueDate: "2026-12-10",
+      dueAt: new Date("2026-12-10T00:00:00.000Z"),
     });
 
     expect(await removeAssignment(foreignAssignment.id)).toEqual({
@@ -187,20 +202,54 @@ describe("assignment server actions", () => {
     ).toBeNull();
   });
 
-  it("returns Unauthorized for unauthenticated action calls", async () => {
-    vi.mocked(getAuthStudent).mockResolvedValueOnce(null);
-    expect(await storeAssignment({}, new FormData())).toEqual({
+  it("returns Unauthorized for unauthenticated calls to both action contracts", async () => {
+    const emptyForm = new FormData();
+    vi.mocked(getAuthStudent).mockResolvedValue(null);
+
+    expect(await storeAssignment({}, emptyForm)).toEqual({
       message: "Unauthorized.",
     });
-
-    vi.mocked(getAuthStudent).mockResolvedValueOnce(null);
-    expect(await updateAssignment({}, "invalid", new FormData())).toEqual({
+    expect(await updateAssignment({}, "invalid", emptyForm)).toEqual({
       message: "Unauthorized.",
     });
-
-    vi.mocked(getAuthStudent).mockResolvedValueOnce(null);
     expect(await removeAssignment("invalid")).toEqual({
       message: "Unauthorized.",
     });
+
+    expect(await storeAssignmentResult(emptyForm)).toEqual({
+      success: false,
+      error: "Unauthorized.",
+    });
+    expect(await updateAssignmentResult("invalid", emptyForm)).toEqual({
+      success: false,
+      error: "Unauthorized.",
+    });
+    expect(await removeAssignmentResult("invalid")).toEqual({
+      success: false,
+      error: "Unauthorized.",
+    });
+  });
+
+  it("keeps the result-action contract and omits the student ID", async () => {
+    const course = await createCourse(authStudentId);
+
+    const created = await storeAssignmentResult(
+      createFormData(formValues(course.id)),
+    );
+    expect(created.success).toBe(true);
+
+    if (!created.success) {
+      throw new Error(created.error);
+    }
+    expect(created.data).not.toHaveProperty("studentId");
+
+    const updated = await updateAssignmentResult(
+      created.data.id,
+      createFormData({ title: "Updated through result action" }),
+    );
+    expect(updated.success).toBe(true);
+
+    const removed = await removeAssignmentResult(created.data.id);
+    expect(removed.success).toBe(true);
   });
 });

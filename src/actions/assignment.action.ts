@@ -23,7 +23,7 @@ const getFormValues = (
   description: formData.get("description")?.toString() ?? "",
   status: formData.get("status")?.toString() ?? "",
   courseId: formData.get("courseId")?.toString() ?? "",
-  dueDate: formData.get("dueDate")?.toString() ?? "",
+  dueAt: formData.get("dueAt")?.toString() ?? "",
 });
 
 export async function storeAssignment(

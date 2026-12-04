@@ -155,25 +155,28 @@ export default function AssignmentForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="dueDate" className="text-sm font-medium">
+        <label htmlFor="dueAt" className="text-sm font-medium">
           Due date
         </label>
         <input
-          id="dueDate"
-          name="dueDate"
+          id="dueAt"
+          name="dueAt"
           type="date"
-          value={getValue("dueDate", assignment?.dueDate)}
+          value={getValue(
+            "dueAt",
+            assignment?.dueAt.toISOString().slice(0, 10),
+          )}
           onChange={(event) =>
             setEditedValues((values) => ({
               ...values,
-              dueDate: event.target.value,
+              dueAt: event.target.value,
             }))
           }
-          aria-invalid={Boolean(state.errors?.dueDate)}
-          aria-describedby="dueDate-errors"
+          aria-invalid={Boolean(state.errors?.dueAt)}
+          aria-describedby="dueAt-errors"
           className="border-border bg-card text-card-foreground focus:ring-primary w-full rounded-md border px-3 py-2 shadow-sm transition focus:ring-2 focus:outline-none"
         />
-        <FieldErrors id="dueDate-errors" errors={state.errors?.dueDate} />
+        <FieldErrors id="dueAt-errors" errors={state.errors?.dueAt} />
       </div>
 
       {state.message && (

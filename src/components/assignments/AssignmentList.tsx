@@ -53,8 +53,10 @@ export default function AssignmentList({
             <p className="text-sm font-medium">{assignment.courseName}</p>
             <p className="text-muted-foreground text-sm">
               Due{" "}
-              <time dateTime={`${assignment.dueDate}T00:00:00.000Z`}>
-                {formatCalendarDate(assignment.dueDate)}
+              <time dateTime={assignment.dueAt.toISOString()}>
+                {formatCalendarDate(
+                  assignment.dueAt.toISOString().slice(0, 10),
+                )}
               </time>
             </p>
           </section>

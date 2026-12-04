@@ -23,7 +23,9 @@ export const assignmentSchema = (studentId: string, excludeId?: string) =>
       error: "Select a valid status.",
     }),
     courseId: z.uuid({ error: "Select a valid course." }),
-    dueDate: z.iso.date({ error: "Enter a valid due date." }),
+    dueAt: z.coerce.date({
+      error: "Enter a valid due date.",
+    }),
   });
 
 const assignmentFilters = {

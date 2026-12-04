@@ -2,30 +2,11 @@
   "type": "diff",
   "version": "9",
   "dialect": "postgres",
-  "id": "e2e9bdc9-d3ca-4730-81b3-cd963c125032",
+  "id": "7614c96d-1247-46d8-b1e7-65690e3f36d9",
   "prevIds": [
     "b831a3d7-e233-41e6-9957-ac9bf63442fd"
   ],
   "footprints": [
-    {
-      "statementType": "rename_column",
-      "statementTarget": [
-        "column",
-        "public",
-        "assignments",
-        "due_at"
-      ],
-      "writes": [
-        "s|col|public.assignments.due_at",
-        "n|col|public.assignments.due_at",
-        "s|col|public.assignments.due_date",
-        "n|col|public.assignments.due_date"
-      ],
-      "reads": [
-        "n|tbl|public.assignments",
-        "n|sch|public"
-      ]
-    },
     {
       "statementType": "add_column",
       "statementTarget": [
@@ -63,24 +44,6 @@
       ]
     },
     {
-      "statementType": "alter_column",
-      "statementTarget": [
-        "column",
-        "public",
-        "assignments",
-        "due_date"
-      ],
-      "writes": [
-        "s|colprop|public.assignments.due_date.default"
-      ],
-      "reads": [
-        "n|tbl|public.assignments",
-        "n|sch|public",
-        "n|col|public.assignments.due_date"
-      ],
-      "sqlHash": "2d34dc4e90f45848"
-    },
-    {
       "statementType": "create_fk",
       "statementTarget": [
         "table",
@@ -105,13 +68,6 @@
     }
   ],
   "deltas": [
-    {
-      "op": "rename",
-      "key": "columns\u0000[\"public\",\"assignments\",\"due_at\"]",
-      "set": {
-        "name": "due_date"
-      }
-    },
     {
       "op": "create",
       "row": {
@@ -151,13 +107,6 @@
     {
       "op": "drop",
       "key": "columns\u0000[\"public\",\"assignments\",\"course\"]"
-    },
-    {
-      "op": "alter",
-      "key": "columns\u0000[\"public\",\"assignments\",\"due_date\"]",
-      "set": {
-        "default": null
-      }
     }
   ]
 }

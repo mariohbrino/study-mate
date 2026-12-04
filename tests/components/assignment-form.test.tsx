@@ -35,7 +35,7 @@ describe("AssignmentForm", () => {
         description: "Prepare notes",
         status: "pending",
         courseId: course.id,
-        dueDate: "2026-12-10",
+        dueAt: "2026-12-10",
       },
       errors: { title: ["An assignment with this title already exists."] },
     });

@@ -22,16 +22,20 @@ describe("assignment model unit tests", () => {
     });
   };
 
+  const createCourse = async (studentId: string, name: string) => {
+    return courseModel.store(studentId, { name });
+  };
+
   const createAssignments = async () => {
     const student = await createStudent("clerk-create-test");
-    const course = await courseModel.store(student.id, { name: "Course 1" });
+    const course = await createCourse(student.id, "Course 1");
 
     const assignment = await assignmentModel.store(student.id, {
       title: "Assignment 1",
       description: "Description 1",
       status: "pending",
       courseId: course.id,
-      dueDate: "2026-12-10",
+      dueAt: new Date(),
     });
 
     const assignment2 = await assignmentModel.store(student.id, {
@@ -39,7 +43,7 @@ describe("assignment model unit tests", () => {
       description: "Description 2",
       status: "pending",
       courseId: course.id,
-      dueDate: "2026-12-10",
+      dueAt: new Date(),
     });
 
     const assignment3 = await assignmentModel.store(student.id, {
@@ -47,10 +51,10 @@ describe("assignment model unit tests", () => {
       description: "Description 3",
       status: "pending",
       courseId: course.id,
-      dueDate: "2026-12-10",
+      dueAt: new Date(),
     });
 
-    return { student, assignment, assignment2, assignment3 };
+    return { student, course, assignment, assignment2, assignment3 };
   };
 
   beforeAll(() => {
@@ -80,16 +84,14 @@ describe("assignment model unit tests", () => {
       await createAssignments();
 
     const otherStudent = await createStudent("clerk-other-test");
-    const otherCourse = await courseModel.store(otherStudent.id, {
-      name: "Course 2",
-    });
+    const otherCourse = await createCourse(otherStudent.id, "Course 2");
 
     await assignmentModel.store(otherStudent.id, {
       title: "Other Student Assignment",
       description: "Another student's work",
       status: "pending",
       courseId: otherCourse.id,
-      dueDate: "2026-12-10",
+      dueAt: new Date(),
     });
 
     const assignments = await assignmentModel.get(student.id);
@@ -113,31 +115,31 @@ describe("assignment model unit tests", () => {
 
   it("should store a new assignment for the specified student", async () => {
     const student = await createStudent("clerk-store-test");
-    const course = await courseModel.store(student.id, {
-      name: "Store course",
-    });
+    const course = await createCourse(student.id, "Course 1");
 
     const assignment = await assignmentModel.store(student.id, {
       title: "New Assignment",
       description: "New Description",
       status: "pending",
       courseId: course.id,
-      dueDate: "2026-12-10",
+      dueAt: new Date(),
     });
 
     expect(assignment.studentId).toBe(student.id);
     expect(assignment.title).toBe("New Assignment");
+    expect(assignment.courseId).toBe(course.id);
   });
 
   it("should update an assignment belonging to the student", async () => {
     const { student, assignment } = await createAssignments();
+    const updatedCourse = await createCourse(student.id, "Updated Course");
 
     const data: UpdateAssignmentInput = {
       title: "Updated Assignment",
       description: "Updated Description",
       status: "completed",
-      courseId: assignment.courseId,
-      dueDate: "2026-12-10",
+      courseId: updatedCourse.id,
+      dueAt: new Date(),
     };
 
     const updated = await assignmentModel.update(
@@ -150,7 +152,7 @@ describe("assignment model unit tests", () => {
     expect(updated!.title).toBe("Updated Assignment");
     expect(updated!.description).toBe("Updated Description");
     expect(updated!.status).toBe("completed");
-    expect(updated!.courseId).toBe(assignment.courseId);
+    expect(updated!.courseId).toBe(updatedCourse.id);
     expect(updated!.studentId).toBe(student.id);
   });
 
@@ -239,8 +241,7 @@ describe("assignment model unit tests", () => {
       title: "Non-existing Update",
       description: "Non-existing Update",
       status: "completed",
-      courseId: missingId,
-      dueDate: "2026-12-10",
+      dueAt: new Date(),
     };
 
     const updated = await assignmentModel.update(missingId, missingId, data);
