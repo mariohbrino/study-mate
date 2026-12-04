@@ -1,10 +1,18 @@
 "use client";
 
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import {
+  Show,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+  useAuth,
+} from "@clerk/nextjs";
+import { MenuIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useState } from "react";
-import ThemeToggle from "./ThemeToggle";
+
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navigationLinks = [
   { label: "Courses", href: "/courses", authRequired: true },
@@ -15,9 +23,17 @@ const navigationLinks = [
 export default function Navigation() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isLoaded, isSignedIn } = useAuth();
 
   const linkStyles =
     "rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200";
+
+  const avatarPlaceholder = (
+    <span
+      aria-hidden="true"
+      className="size-7 rounded-full bg-zinc-200 motion-safe:animate-pulse dark:bg-zinc-800"
+    />
+  );
 
   const getLinkClass = (href: string) => {
     const isActive = pathname === href;
@@ -75,8 +91,8 @@ export default function Navigation() {
         <div className="flex items-center gap-3">
           <ThemeToggle />
 
-          <Suspense>
-            <Show when="signed-out">
+          {isLoaded && !isSignedIn ? (
+            <Suspense>
               <SignInButton>
                 <button className="text-foreground hover:bg-accent hover:text-accent-foreground border-border h-9 cursor-pointer rounded-full border px-4 text-sm font-medium transition-colors">
                   Sign In
@@ -87,15 +103,22 @@ export default function Navigation() {
                   Sign Up
                 </button>
               </SignUpButton>
-            </Show>
-            <Show when="signed-in">
-              <UserButton />
-            </Show>
-          </Suspense>
+            </Suspense>
+          ) : (
+            <div className="flex size-7 shrink-0 items-center justify-center">
+              <Suspense fallback={avatarPlaceholder}>
+                {isLoaded ? (
+                  <UserButton fallback={avatarPlaceholder} />
+                ) : (
+                  avatarPlaceholder
+                )}
+              </Suspense>
+            </div>
+          )}
 
           <button
             type="button"
-            className="rounded-lg p-2 text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 md:hidden dark:text-zinc-200 dark:hover:bg-zinc-800"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg p-2 text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 md:hidden dark:text-zinc-200 dark:hover:bg-zinc-800"
             aria-label={
               menuOpen ? "Close navigation menu" : "Open navigation menu"
             }
@@ -103,15 +126,12 @@ export default function Navigation() {
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            {menuOpen ? (
-              <span className="px-2 text-xl" aria-hidden="true">
-                ✕
-              </span>
-            ) : (
-              <span className="px-2 text-xl" aria-hidden="true">
-                ☰
-              </span>
-            )}
+            <span
+              className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-lg border border-zinc-200 p-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              aria-hidden="true"
+            >
+              {menuOpen ? <XIcon /> : <MenuIcon />}
+            </span>
           </button>
         </div>
       </div>
