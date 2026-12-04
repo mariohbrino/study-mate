@@ -1,6 +1,6 @@
 "use client";
 
-import { SignInButton, SignUpButton, UserButton, useAuth } from "@clerk/nextjs";
+import { UserButton, useAuth } from "@clerk/nextjs";
 import { MenuIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,10 +15,16 @@ const navigationLinks = [
   { label: "Study Sessions", href: "/study-sessions", authRequired: true },
 ];
 
-export default function Navigation() {
+export default function Navigation({
+  initialSignedIn,
+}: {
+  initialSignedIn: boolean;
+}) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { isLoaded, isSignedIn } = useAuth();
+  const { isLoaded, isSignedIn: clerkSignedIn } = useAuth();
+  // Use the server-resolved state until Clerk finishes loading on the client.
+  const isSignedIn = isLoaded ? clerkSignedIn : initialSignedIn;
 
   const linkStyles =
     "rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200";
@@ -74,19 +80,22 @@ export default function Navigation() {
         <div className="flex items-center gap-3">
           <ThemeToggle />
 
-          {isLoaded && !isSignedIn ? (
-            <Suspense>
-              <SignInButton>
-                <button className="text-foreground hover:bg-accent hover:text-accent-foreground border-border h-9 cursor-pointer rounded-full border px-4 text-sm font-medium transition-colors">
-                  Sign In
-                </button>
-              </SignInButton>
-              <SignUpButton>
-                <button className="bg-foreground text-background hover:bg-foreground/85 focus-visible:ring-ring inline-flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none">
-                  Sign Up
-                </button>
-              </SignUpButton>
-            </Suspense>
+          {!isSignedIn ? (
+            <>
+              <Link
+                href="/sign-in"
+                className="text-foreground border-border hover:bg-accent-foreground hover:text-background hover:border-accent-foreground rounded-xl border px-4 py-2 text-sm font-medium transition-colors duration-200"
+              >
+                Sign In
+              </Link>
+
+              <Link
+                href="/sign-up"
+                className="text-background bg-foreground hover:bg-foreground/85 rounded-xl px-4 py-2 text-sm font-medium transition-colors duration-200"
+              >
+                Sign Up
+              </Link>
+            </>
           ) : (
             <div className="flex size-7 shrink-0 items-center justify-center">
               <Suspense fallback={avatarPlaceholder}>
@@ -132,6 +141,7 @@ export default function Navigation() {
                 href={link.href}
                 className={getLinkClass(link.href)}
                 aria-current={pathname === link.href ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
               >
                 {link.label}
               </Link>

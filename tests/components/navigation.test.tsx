@@ -87,7 +87,7 @@ describe("navigation component", () => {
     authentication.isSignedIn = false;
     authentication.isUserButtonMounted = false;
 
-    const { rerender } = render(<Navigation />);
+    const { rerender } = render(<Navigation initialSignedIn />);
     const themeButton = screen.getByRole("button", {
       name: /Switch to (light|dark) mode/,
     });
@@ -108,14 +108,14 @@ describe("navigation component", () => {
 
       authentication.isLoaded = true;
       authentication.isSignedIn = true;
-      rerender(<Navigation />);
+      rerender(<Navigation initialSignedIn />);
 
       expect(themeButton.nextElementSibling).toBe(userMenuSlot);
       expect(userMenuSlot.nextElementSibling).toBe(menuButton);
       expect(getComputedStyle(userMenuSlot).width).toBe(loadingWidth);
 
       authentication.isUserButtonMounted = true;
-      rerender(<Navigation />);
+      rerender(<Navigation initialSignedIn />);
 
       expect(
         screen.getByRole("button", { name: "Open user menu" }).parentElement,
@@ -128,7 +128,7 @@ describe("navigation component", () => {
 
   it("keeps the mobile menu button the same width when opened", async () => {
     const user = userEvent.setup();
-    render(<Navigation />);
+    render(<Navigation initialSignedIn />);
     const menuButton = screen.getByRole("button", {
       name: "Open navigation menu",
     });
@@ -149,17 +149,26 @@ describe("navigation component", () => {
 
   it("shows sign-in controls instead of the user menu when signed out", () => {
     authentication.isSignedIn = false;
-    render(<Navigation />);
+    render(<Navigation initialSignedIn={false} />);
 
-    expect(screen.getByRole("button", { name: "Sign In" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Sign Up" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sign In" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sign Up" })).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Open user menu" }),
     ).not.toBeInTheDocument();
   });
 
+  it("shows sign-in controls, not an avatar placeholder, for guests before authentication loads", () => {
+    authentication.isLoaded = false;
+    authentication.isSignedIn = false;
+    const { container } = render(<Navigation initialSignedIn={false} />);
+
+    expect(screen.getByRole("link", { name: "Sign In" })).toBeInTheDocument();
+    expect(container.querySelector(".animate-pulse")).toBeNull();
+  });
+
   it("displays all navigation links", () => {
-    render(<Navigation />);
+    render(<Navigation initialSignedIn />);
 
     const navigation = screen.getByRole("navigation", {
       name: "Main navigation",
@@ -173,7 +182,7 @@ describe("navigation component", () => {
   it("closes the mobile menu when clicking the Study Mate logo", async () => {
     const user = userEvent.setup();
 
-    render(<Navigation />);
+    render(<Navigation initialSignedIn />);
 
     await user.click(
       screen.getByRole("button", { name: "Open navigation menu" }),
@@ -189,7 +198,7 @@ describe("navigation component", () => {
   it("marks the current page as active", () => {
     vi.mocked(usePathname).mockReturnValue("/assignments");
 
-    render(<Navigation />);
+    render(<Navigation initialSignedIn />);
 
     expect(screen.getByRole("link", { name: "Assignments" })).toHaveAttribute(
       "aria-current",
@@ -200,7 +209,7 @@ describe("navigation component", () => {
   it("opens the mobile navigation menu", async () => {
     const user = userEvent.setup();
 
-    render(<Navigation />);
+    render(<Navigation initialSignedIn />);
 
     await user.click(
       screen.getByRole("button", { name: "Open navigation menu" }),
@@ -214,7 +223,7 @@ describe("navigation component", () => {
   it("closes the mobile menu after selecting a link", async () => {
     const user = userEvent.setup();
 
-    render(<Navigation />);
+    render(<Navigation initialSignedIn />);
 
     await user.click(
       screen.getByRole("button", { name: "Open navigation menu" }),
