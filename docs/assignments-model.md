@@ -12,8 +12,8 @@ The assignments model represents the structure and attributes of assignments wit
 | student_id  | String | Identifier of the student who owns the assignment                        |
 | title       | String | Title of the assignment                                                  |
 | description | String | Detailed description of the assignment                                   |
-| course      | String | Course associated with the assignment                                    |
-| due_at      | Date   | Due date for the assignment                                              |
+| course_id   | UUID   | Identifier of the associated course owned by the student                 |
+| due_date    | Date   | Due date for the assignment                                              |
 | status      | String | Current status of the assignment (e.g., pending, in_progress, completed) |
 | created_at  | Date   | Timestamp when the assignment was created                                |
 | updated_at  | Date   | Timestamp when the assignment was last updated                           |
@@ -45,9 +45,10 @@ Vitest and PGlite will be used for testing the assignment model, ensuring that a
 
 ## 6. Relationships
 
-The assignment model has relationships with other models in the system, defining how assignments are connected to students and study sessions. These relationships help maintain data integrity and enable efficient querying of related data.
+The assignment model has relationships with other models in the system, defining how assignments are connected to students, courses, and study sessions. These relationships help maintain data integrity and enable efficient querying of related data.
 
 | Relationship | Model         | Description                                               |
 | ------------ | ------------- | --------------------------------------------------------- |
 | belongs_to   | Student       | The user who created or is responsible for the assignment |
+| belongs_to   | Course        | The course associated with the assignment                 |
 | has_many     | Study Session | The study sessions associated with the assignment         |

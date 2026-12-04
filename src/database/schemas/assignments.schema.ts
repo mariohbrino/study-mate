@@ -23,7 +23,7 @@ export const assignments = pgTable(
     title: varchar("title", { length: 255 }).notNull(),
     description: varchar("description", { length: 255 }).notNull(),
     courseId: uuid("course_id").notNull(),
-    dueAt: timestamp("due_at", { mode: "date" }).notNull().defaultNow(),
+    dueAt: timestamp("due_at", { mode: "date" }).notNull(),
     status: varchar("status", { length: 255 })
       .$type<AssignmentStatus>()
       .notNull(),

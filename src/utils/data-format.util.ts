@@ -22,3 +22,18 @@ export const formatDate = (
     year: "numeric",
   }).format(date);
 };
+
+export const formatCalendarDate = (date: string): string => {
+  const parsedDate = new Date(`${date}T00:00:00.000Z`);
+  if (Number.isNaN(parsedDate.getTime())) {
+    return "";
+  }
+
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(parsedDate);
+};

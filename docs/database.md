@@ -44,7 +44,7 @@ Table name: assignments
 | student_id  | UUID         | FK, NOT NULL, RESTRICT DELETE, RESTRICT UPDATE | Assignment owner       |
 | title       | VARCHAR(200) | NOT NULL                                       | Assignment title       |
 | description | TEXT         | NULL                                           | Assignment description |
-| course      | VARCHAR(120) | NULL                                           | Course or subject      |
+| course_id   | UUID         | FK, NULL, RESTRICT DELETE, RESTRICT UPDATE     | Course or subject      |
 | due_at      | TIMESTAMPTZ  | NOT NULL                                       | Deadline               |
 | status      | TEXT         | NOT NULL, DEFAULT pending                      | Completion status      |
 | created_at  | TIMESTAMPTZ  | NOT NULL                                       | Record creation        |
