@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  Show,
-  SignInButton,
-  SignUpButton,
-  UserButton,
-  useAuth,
-} from "@clerk/nextjs";
+import { SignInButton, SignUpButton, UserButton, useAuth } from "@clerk/nextjs";
 import { MenuIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,6 +9,7 @@ import { Suspense, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const navigationLinks = [
+  { label: "Home", href: "/", authRequired: false },
   { label: "Courses", href: "/courses", authRequired: true },
   { label: "Assignments", href: "/assignments", authRequired: true },
   { label: "Study Sessions", href: "/study-sessions", authRequired: true },
@@ -48,22 +43,21 @@ export default function Navigation() {
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link
-          href="/"
-          className="text-xl font-bold tracking-tight text-zinc-950 dark:text-white"
-          onClick={() => setMenuOpen(false)}
-        >
-          Study Mate
-        </Link>
+        <div className="flex items-center gap-6 lg:gap-12">
+          <Link
+            href="/"
+            className="text-xl font-bold tracking-tight text-zinc-950 dark:text-white"
+            onClick={() => setMenuOpen(false)}
+          >
+            Study Mate
+          </Link>
 
-        <nav
-          aria-label="Main navigation"
-          className="hidden items-center gap-2 md:flex"
-        >
-          <Show when="signed-in">
-            {navigationLinks
-              .filter((link) => link.authRequired)
-              .map((link) => (
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-2 md:flex"
+          >
+            {navigationLinks.map((link) =>
+              !link.authRequired || (link.authRequired && isSignedIn) ? (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -72,21 +66,10 @@ export default function Navigation() {
                 >
                   {link.label}
                 </Link>
-              ))}
-          </Show>
-          {navigationLinks
-            .filter((link) => !link.authRequired)
-            .map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={getLinkClass(link.href)}
-                aria-current={pathname === link.href ? "page" : undefined}
-              >
-                {link.label}
-              </Link>
-            ))}
-        </nav>
+              ) : null,
+            )}
+          </nav>
+        </div>
 
         <div className="flex items-center gap-3">
           <ThemeToggle />
@@ -142,34 +125,18 @@ export default function Navigation() {
           aria-label="Mobile navigation"
           className="flex flex-col gap-2 border-t border-zinc-200 px-6 py-4 md:hidden dark:border-zinc-800"
         >
-          <Show when="signed-in">
-            {navigationLinks
-              .filter((link) => link.authRequired)
-              .map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={getLinkClass(link.href)}
-                  aria-current={pathname === link.href ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              ))}
-          </Show>
-          {navigationLinks
-            .filter((link) => !link.authRequired)
-            .map((link) => (
+          {navigationLinks.map((link) =>
+            !link.authRequired || (link.authRequired && isSignedIn) ? (
               <Link
                 key={link.href}
                 href={link.href}
                 className={getLinkClass(link.href)}
                 aria-current={pathname === link.href ? "page" : undefined}
-                onClick={() => setMenuOpen(false)}
               >
                 {link.label}
               </Link>
-            ))}
+            ) : null,
+          )}
         </nav>
       )}
     </header>
