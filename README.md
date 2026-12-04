@@ -51,7 +51,36 @@ npm run format
 npm run typecheck
 ```
 
-## API
+## Docker
+
+Before proceeding, ensure that Docker is installed and running on your system. Install
+docker on your system, see the [official docs](https://www.docker.com/products/docker-desktop/),
+and then set up the local database using docker compose:
+
+```bash
+docker compose up -d
+```
+
+To stop and remove the local database container, run:
+
+```bash
+docker compose down
+```
+
+> [!NOTE]
+> To remove the volume use tag `-v` with the `docker compose down` command.
+> This will remove the associated volumes along with the container, ensuring a clean
+> state for the database.
+
+## Migrate
+
+To apply database migrations using the local database container, run:
+
+```bash
+npm run db:migrate
+```
+
+## API Endpoints and Actions
 
 The API endpoints provide get entities, find by id, create, and edit operations for courses, assignments, and study sessions. The actions section below describes the corresponding functions for each operation.
 
@@ -97,32 +126,3 @@ The API endpoints provide get entities, find by id, create, and edit operations 
 - **Store an assignment:** `storeAssignment`
 - **Update an assignment:** `updateAssignment`
 - **Remove an assignment:** `removeAssignment`
-
-## Docker
-
-Before proceeding, ensure that Docker is installed and running on your system. Install
-docker on your system, see the [official docs](https://www.docker.com/products/docker-desktop/),
-and then set up the local database using docker compose:
-
-```bash
-docker compose up -d
-```
-
-To stop and remove the local database container, run:
-
-```bash
-docker compose down
-```
-
-> [!NOTE]
-> To remove the volume use tag `-v` with the `docker compose down` command.
-> This will remove the associated volumes along with the container, ensuring a clean
-> state for the database.
-
-## Migrate
-
-To apply database migrations using the local database container, run:
-
-```bash
-npm run db:migrate
-```
