@@ -126,3 +126,11 @@ The API endpoints provide get entities, find by id, create, and edit operations 
 - **Store an assignment:** `storeAssignment`
 - **Update an assignment:** `updateAssignment`
 - **Remove an assignment:** `removeAssignment`
+
+## Opportunities
+
+The application misses some features and improvements that could enhance the user expericene, such as:
+
+- Adding notifications for upcoming assignments and study sessions.
+- Implementing a calendar view for better visualization of study sessions.
+- Providing analytics and progress tracking for courses and assignments.
