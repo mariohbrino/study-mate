@@ -137,12 +137,12 @@ export default async function AssignmentsPage({
         list={<AssignmentList assignments={pageAssignments} />}
         table={<AssignmentTable assignments={pageAssignments} />}
         courses={courses}
+        viewMode={query.view}
         filters={{
           q: query.q,
           courseId: query.courseId,
           status: query.status,
           dueDate: query.dueDate,
-          view: query.view,
         }}
       />
       <Pagination
