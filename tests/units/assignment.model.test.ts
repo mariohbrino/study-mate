@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { createAssignmentModel } from "@/models/assignment.model";
+import { createCourseModel } from "@/models/course.model";
 import { createStudentModel } from "@/models/student.model";
 import { database } from "@/services/database.service";
 import type { UpdateAssignmentInput } from "@/types/assignment.type";
@@ -11,6 +12,7 @@ describe("assignment model unit tests", () => {
 
   let client: Database;
   let assignmentModel: ReturnType<typeof createAssignmentModel>;
+  let courseModel: ReturnType<typeof createCourseModel>;
   let studentModel: ReturnType<typeof createStudentModel>;
 
   const createStudent = async (clerkId: string) => {
@@ -22,29 +24,30 @@ describe("assignment model unit tests", () => {
 
   const createAssignments = async () => {
     const student = await createStudent("clerk-create-test");
+    const course = await courseModel.store(student.id, { name: "Course 1" });
 
     const assignment = await assignmentModel.store(student.id, {
       title: "Assignment 1",
       description: "Description 1",
       status: "pending",
-      course: "Course 1",
-      dueAt: new Date(),
+      courseId: course.id,
+      dueDate: "2026-12-10",
     });
 
     const assignment2 = await assignmentModel.store(student.id, {
       title: "Assignment 2",
       description: "Description 2",
       status: "pending",
-      course: "Course 1",
-      dueAt: new Date(),
+      courseId: course.id,
+      dueDate: "2026-12-10",
     });
 
     const assignment3 = await assignmentModel.store(student.id, {
       title: "Assignment 3",
       description: "Description 3",
       status: "pending",
-      course: "Course 1",
-      dueAt: new Date(),
+      courseId: course.id,
+      dueDate: "2026-12-10",
     });
 
     return { student, assignment, assignment2, assignment3 };
@@ -53,6 +56,7 @@ describe("assignment model unit tests", () => {
   beforeAll(() => {
     client = database();
     assignmentModel = createAssignmentModel(client);
+    courseModel = createCourseModel(client);
     studentModel = createStudentModel(client);
   });
 
@@ -76,13 +80,16 @@ describe("assignment model unit tests", () => {
       await createAssignments();
 
     const otherStudent = await createStudent("clerk-other-test");
+    const otherCourse = await courseModel.store(otherStudent.id, {
+      name: "Course 2",
+    });
 
     await assignmentModel.store(otherStudent.id, {
       title: "Other Student Assignment",
       description: "Another student's work",
       status: "pending",
-      course: "Course 2",
-      dueAt: new Date(),
+      courseId: otherCourse.id,
+      dueDate: "2026-12-10",
     });
 
     const assignments = await assignmentModel.get(student.id);
@@ -106,13 +113,16 @@ describe("assignment model unit tests", () => {
 
   it("should store a new assignment for the specified student", async () => {
     const student = await createStudent("clerk-store-test");
+    const course = await courseModel.store(student.id, {
+      name: "Store course",
+    });
 
     const assignment = await assignmentModel.store(student.id, {
       title: "New Assignment",
       description: "New Description",
       status: "pending",
-      course: "Course 1",
-      dueAt: new Date(),
+      courseId: course.id,
+      dueDate: "2026-12-10",
     });
 
     expect(assignment.studentId).toBe(student.id);
@@ -126,8 +136,8 @@ describe("assignment model unit tests", () => {
       title: "Updated Assignment",
       description: "Updated Description",
       status: "completed",
-      course: "Updated Course",
-      dueAt: new Date(),
+      courseId: assignment.courseId,
+      dueDate: "2026-12-10",
     };
 
     const updated = await assignmentModel.update(
@@ -140,7 +150,7 @@ describe("assignment model unit tests", () => {
     expect(updated!.title).toBe("Updated Assignment");
     expect(updated!.description).toBe("Updated Description");
     expect(updated!.status).toBe("completed");
-    expect(updated!.course).toBe("Updated Course");
+    expect(updated!.courseId).toBe(assignment.courseId);
     expect(updated!.studentId).toBe(student.id);
   });
 
@@ -229,8 +239,8 @@ describe("assignment model unit tests", () => {
       title: "Non-existing Update",
       description: "Non-existing Update",
       status: "completed",
-      course: "Non-existing Update",
-      dueAt: new Date(),
+      courseId: missingId,
+      dueDate: "2026-12-10",
     };
 
     const updated = await assignmentModel.update(missingId, missingId, data);

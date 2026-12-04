@@ -8,7 +8,7 @@ describe("database migrations integrity tests", () => {
 
   beforeAll(async () => {
     client = await databaseClient();
-  });
+  }, 60000);
 
   it("should have a valid database client", () => {
     expect(client).toBeDefined();
@@ -32,5 +32,40 @@ describe("database migrations integrity tests", () => {
   it("should have table courses", async () => {
     const exists = await hasTable(client, "courses");
     expect(exists).toBe(true);
+  });
+
+  it("should store due dates as dates and reference courses by ID", async () => {
+    const columns = await client.$client.query(
+      `SELECT column_name, data_type
+       FROM information_schema.columns
+       WHERE table_name = 'assignments'
+         AND column_name IN ('course_id', 'due_date')`,
+    );
+
+    expect(columns.rows).toContainEqual({
+      column_name: "course_id",
+      data_type: "uuid",
+    });
+    expect(columns.rows).toContainEqual({
+      column_name: "due_date",
+      data_type: "date",
+    });
+
+    const foreignKeys = await client.$client.query(
+      `SELECT referenced_table.table_name AS foreign_table_name,
+              referenced_column.column_name AS foreign_column_name
+       FROM information_schema.key_column_usage AS constraint_column
+       JOIN information_schema.constraint_column_usage AS referenced_column
+         ON referenced_column.constraint_name = constraint_column.constraint_name
+       JOIN information_schema.tables AS referenced_table
+         ON referenced_table.table_name = referenced_column.table_name
+       WHERE constraint_column.table_name = 'assignments'
+         AND constraint_column.column_name = 'course_id'`,
+    );
+
+    expect(foreignKeys.rows).toContainEqual({
+      foreign_table_name: "courses",
+      foreign_column_name: "id",
+    });
   });
 });

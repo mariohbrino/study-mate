@@ -1,4 +1,4 @@
-import { and, eq, getTableColumns } from "drizzle-orm";
+import { and, eq, getTableColumns, ne } from "drizzle-orm";
 
 import * as tables from "@/database/schema";
 import type {
@@ -51,10 +51,25 @@ export const createAssignmentModel = (db: Database) => {
       return assignment ?? null;
     },
 
+    async findByTitle(title: string, studentId: string, excludeId?: string) {
+      const [assignment] = await db
+        .select()
+        .from(tables.assignments)
+        .where(
+          and(
+            eq(tables.assignments.title, title),
+            eq(tables.assignments.studentId, studentId),
+            excludeId ? ne(tables.assignments.id, excludeId) : undefined,
+          ),
+        );
+
+      return assignment ?? null;
+    },
+
     async update(id: string, studentId: string, data: UpdateAssignmentInput) {
       const [assignment] = await db
         .update(tables.assignments)
-        .set(data)
+        .set({ ...data, updatedAt: new Date() })
         .where(
           and(
             eq(tables.assignments.id, id),

@@ -6,6 +6,7 @@ import {
   updateStudySession,
 } from "@/actions/study-session.actions";
 import { createAssignmentModel } from "@/models/assignment.model";
+import { createCourseModel } from "@/models/course.model";
 import { createStudentModel } from "@/models/student.model";
 import { database } from "@/services/database.service";
 import type { Database } from "@/types/database.type";
@@ -75,14 +76,18 @@ describe("study session server actions", () => {
   });
 
   describe("assignment ownership", () => {
-    const createAssignment = async (studentId: string) =>
-      createAssignmentModel(client).store(studentId, {
+    const createAssignment = async (studentId: string) => {
+      const course = await createCourseModel(client).store(studentId, {
+        name: `Course ${crypto.randomUUID()}`,
+      });
+      return createAssignmentModel(client).store(studentId, {
         title: `Assignment ${crypto.randomUUID()}`,
         description: "Description",
-        course: "Course",
+        courseId: course.id,
         status: "pending",
-        dueAt: new Date("2026-12-05T10:00:00.000Z"),
+        dueDate: "2026-12-05",
       });
+    };
 
     const createOtherStudentAssignment = async () => {
       const other = await studentModel.store({

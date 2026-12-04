@@ -42,13 +42,18 @@ describe("database client unit tests", () => {
       .values({ clerkId: "clerk-assignment-test-id", timezone: "UTC" })
       .returning({ id: students.id });
 
+    const [course] = await client
+      .insert(courses)
+      .values({ studentId: student.id, name: "Test course" })
+      .returning({ id: courses.id });
+
     const assignment = {
       studentId: student.id,
       title: "Test assignment",
       description: "Test assignment description",
-      course: "Test course",
+      courseId: course.id,
       status: "pending",
-      dueAt: new Date(),
+      dueDate: "2026-12-10",
     } satisfies typeof assignments.$inferInsert;
     await client.insert(assignments).values(assignment);
 
