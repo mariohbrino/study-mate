@@ -23,7 +23,8 @@ const renderContent = () => {
       list={list}
       table={table}
       courses={[]}
-      filters={{ q: "essay", view: "list" }}
+      viewMode="list"
+      filters={{ q: "essay" }}
     />,
   );
 };
