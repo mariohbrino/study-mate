@@ -6,14 +6,13 @@ import { AssignmentFilter } from "@/components/assignments/AssignmentFilter";
 import { ViewMode } from "@/components/ui/ViewMode";
 import type { AssignmentStatus } from "@/types/assignment.type";
 import type { Course } from "@/types/course.type";
-
-export type AssignmentView = "list" | "table";
+import type { DisplayMode } from "@/types/display-mode.type";
 
 type AssignmentContentProps = {
   list: ReactNode;
   table: ReactNode;
   courses: Course[];
-  viewMode: AssignmentView;
+  viewMode: DisplayMode;
   filters: {
     q: string;
     courseId?: string;
