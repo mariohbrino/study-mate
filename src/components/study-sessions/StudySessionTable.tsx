@@ -1,7 +1,6 @@
 import RemoveStudySession from "@/components/study-sessions/RemoveStudySession";
 import { EditButton } from "@/components/ui/EditButton";
 import type { StudySession } from "@/types/study-session.type";
-import { formatDate } from "@/utils/data-format.util";
 import Link from "next/link";
 
 const statusLabel = {
@@ -65,7 +64,7 @@ export default function StudySessionTable({
                 <td className="px-4 py-3">{session.subject}</td>
                 <td className="px-4 py-3">{statusLabel[session.status]}</td>
                 <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
-                  {formatDate(session.scheduledAt)}
+                  {new Date(session.scheduledAt).toLocaleString()}
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap">
                   {session.durationMinutes} min

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { RemoveAssignment } from "@/components/assignments/RemoveAssignment";
 import { EditButton } from "@/components/ui/EditButton";
 import type { Assignment } from "@/types/assignment.type";
-import { formatCalendarDate } from "@/utils/data-format.util";
 
 type AssignmentItem = Assignment & { courseName: string };
 
@@ -59,9 +58,7 @@ export default function AssignmentTable({
                   {assignment.status.replace("_", " ")}
                 </td>
                 <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
-                  {formatCalendarDate(
-                    assignment.dueAt.toISOString().slice(0, 10),
-                  )}
+                  {new Date(assignment.dueAt).toLocaleString()}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center">

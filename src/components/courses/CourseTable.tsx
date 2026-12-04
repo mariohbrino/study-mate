@@ -1,11 +1,16 @@
+"use client";
+
 import Link from "next/link";
 
 import { RemoveCourse } from "@/components/courses/RemoveCourse";
 import { EditButton } from "@/components/ui/EditButton";
 import type { Course } from "@/types/course.type";
-import { formatDate } from "@/utils/data-format.util";
 
-export default function CourseTable({ courses }: { courses: Course[] }) {
+type CourseTableProps = {
+  courses: Course[];
+};
+
+export default function CourseTable({ courses }: CourseTableProps) {
   return (
     <div className="bg-card border-border min-h-80 overflow-x-auto rounded-lg border shadow-sm">
       <table className="w-full border-collapse text-left text-sm">
@@ -50,10 +55,10 @@ export default function CourseTable({ courses }: { courses: Course[] }) {
                   </Link>
                 </td>
                 <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
-                  {formatDate(course.createdAt)}
+                  {new Date(course.createdAt).toLocaleString()}
                 </td>
                 <td className="text-muted-foreground px-4 py-3 whitespace-nowrap">
-                  {formatDate(course.updatedAt)}
+                  {new Date(course.updatedAt).toLocaleString()}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex flex-row items-center">

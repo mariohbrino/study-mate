@@ -25,4 +25,5 @@ export const courseSchema = (studentId: string, excludeId?: string) => {
 
 export const courseQuerySchema = paginationSchema({
   name: z.string({ error: "Invalid course name filter" }).trim().default(""),
+  view: z.enum(["list", "table"]).default("list"),
 });

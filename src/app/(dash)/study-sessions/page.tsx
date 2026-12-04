@@ -45,6 +45,8 @@ export default async function StudySessionsPage({ searchParams }: Props) {
     );
   }
 
+  const viewMode = validated.data.query.view;
+
   const student = await getAuthStudent();
   if (!student) notFound();
   const db = database();
@@ -87,6 +89,7 @@ export default async function StudySessionsPage({ searchParams }: Props) {
         </div>
         <StudySessionContent
           sessions={result.data}
+          viewMode={viewMode}
           assignments={assignments.map(({ id, title }) => ({ id, title }))}
         />
         <Pagination

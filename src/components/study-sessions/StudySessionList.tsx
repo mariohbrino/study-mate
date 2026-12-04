@@ -1,7 +1,6 @@
 import RemoveStudySession from "@/components/study-sessions/RemoveStudySession";
 import { EditButton } from "@/components/ui/EditButton";
 import type { StudySession } from "@/types/study-session.type";
-import { formatDate } from "@/utils/data-format.util";
 import Link from "next/link";
 
 const statusLabel = {
@@ -41,7 +40,7 @@ export default function StudySessionList({
             <dl className="mt-2 grid grid-cols-2 justify-items-start gap-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">Scheduled</dt>
-                <dd>{formatDate(session.scheduledAt)}</dd>
+                <dd>{new Date(session.scheduledAt).toLocaleString()}</dd>
               </div>
               <div className="justify-self-end">
                 <dt className="text-muted-foreground">Duration</dt>

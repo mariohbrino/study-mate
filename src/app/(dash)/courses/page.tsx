@@ -86,6 +86,8 @@ export default async function CoursesPage({ searchParams }: PageProps) {
     );
   }
 
+  const viewMode = validated.data.query.view;
+
   const result = await getCourses(validated.data);
   if (!result.ok) {
     return (
@@ -128,7 +130,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
           </Link>
         </div>
         <div className="flex flex-col gap-4">
-          <CourseContent courses={courses.data} />
+          <CourseContent courses={courses.data} viewMode={viewMode} />
           <Pagination
             perPage={PAGINATION_LIMITS}
             previousPage={courses.previousPage}
