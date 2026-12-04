@@ -13,7 +13,7 @@ export const assignmentSchema = (studentId: string, excludeId?: string) =>
       .string()
       .trim()
       .min(1, "Title is required.")
-      .max(255)
+      .max(200)
       .refine(
         async (title) => isDuplicateAssignment(title, studentId, excludeId),
         { message: "An assignment with this title already exists." },
