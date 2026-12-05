@@ -4,6 +4,8 @@ Study Mate is a study companion application designed to help students organize t
 
 **Live Application:** https://study-mate-alpha-bay.vercel.app/
 
+**Project Repository:** https://github.com/mariohbrino/study-mate
+
 ## Team Members
 
 - Mario Brino (@mariohbrino)
@@ -46,7 +48,21 @@ Install dependencies:
 npm install
 ```
 
-Configure the required environment variables using the project's environment configuration example, if provided. The application requires database and Clerk authentication settings. Do not commit secret keys to the repository.
+### Environment Configuration
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+Update `.env` for your setup:
+
+- **Local database:** Set the database connection URL to your locally running database.
+- **Docker database:** Start the database as described in [Database Setup with Docker](#database-setup-with-docker) and use the connection settings from `.env.example`, adjusting them to match your Docker configuration if needed.
+- **Clerk:** Create an application in the [Clerk dashboard](https://dashboard.clerk.com/). Copy its test publishable key and secret key into the corresponding Clerk variables in `.env`, using the variable names in `.env.example`.
+
+Keep `.env` and your Clerk secret key private. Do not commit them to the repository.
 
 ## Development
 
@@ -94,7 +110,7 @@ docker compose down -v
 
 ## Database Migrations
 
-After starting the local database, apply the migrations:
+After starting and configuring the local database, apply the migrations:
 
 ```bash
 npm run db:migrate
@@ -115,7 +131,7 @@ To deploy your own copy:
 5. Deploy the application using Vercel.
 6. Check the deployment and confirm that the application loads correctly.
 
-For more information, see the [Vercel deployment documentation](https://nextjs.org/docs/app/getting-started/deploying).
+For more information, see the [Next.js deployment documentation](https://nextjs.org/docs/app/getting-started/deploying).
 
 **Authentication note:** The current team deployment uses Clerk Development Mode.
 
@@ -132,7 +148,7 @@ The application provides API routes for managing courses, assignments, and study
 | `/api/study-sessions` | Retrieves and creates study sessions. |
 | `/api/study-sessions/[id]` | Retrieves, updates, and deletes an individual study session. |
 
-These routes use authentication and database models to manage student records. The available operations depend on the HTTP method and the specific route.
+These routes use authentication and database models to manage student records. Available operations depend on the HTTP method and the specific route.
 
 ## Main Features
 
@@ -145,14 +161,10 @@ These routes use authentication and database models to manage student records. T
 
 ## Known Limitations and Future Improvements
 
-The following are possible improvements for future development:
+Possible improvements for future development include:
 
-- Add notifications and reminders for upcoming assignment deadlines.
-- Add a calendar view for assignments and study sessions.
-- Introduce analytics to help students monitor their study progress.
-- Improve application loading performance.
-- Expand the dashboard with additional study statistics.
-
-## Project Repository
-
-https://github.com/mariohbrino/study-mate
+- Adding notifications and reminders for upcoming assignment deadlines.
+- Adding a calendar view for assignments and study sessions.
+- Introducing analytics to help students monitor their study progress.
+- Improving application loading performance.
+- Expanding the dashboard with additional study statistics.
