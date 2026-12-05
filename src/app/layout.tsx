@@ -1,4 +1,4 @@
-import Navigation from "@/components/Navigation";
+import AuthNavigation from "@/components/AuthNavigation";
 import ThemeProvider from "@/providers/ThemeProvider";
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
@@ -60,10 +60,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ThemeProvider>
             <Suspense
               fallback={
-                <header className="sticky top-0 z-50 h-18.25 border-b border-zinc-200 bg-white/95 dark:border-zinc-800 dark:bg-zinc-950/95" />
+                <header className="border-border bg-background/95 sticky top-0 z-50 h-19.25 border-b md:h-17.75" />
               }
             >
-              <Navigation />
+              <AuthNavigation />
             </Suspense>
             {children}
           </ThemeProvider>

@@ -11,7 +11,7 @@ export function EditButton({ link, label }: EditButtonProps) {
     <Link
       aria-label={label}
       href={link}
-      className="cursor-pointer rounded-l-2xl bg-gray-700 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700/80 disabled:cursor-not-allowed disabled:bg-gray-700/50"
+      className="bg-foreground text-background cursor-pointer rounded-l-2xl px-4 py-2 text-sm font-medium hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:brightness-110"
     >
       <Pencil aria-hidden="true" size={16} />
     </Link>

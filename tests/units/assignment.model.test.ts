@@ -12,8 +12,8 @@ describe("assignment model unit tests", () => {
 
   let client: Database;
   let assignmentModel: ReturnType<typeof createAssignmentModel>;
-  let studentModel: ReturnType<typeof createStudentModel>;
   let courseModel: ReturnType<typeof createCourseModel>;
+  let studentModel: ReturnType<typeof createStudentModel>;
 
   const createStudent = async (clerkId: string) => {
     return studentModel.store({
@@ -60,8 +60,8 @@ describe("assignment model unit tests", () => {
   beforeAll(() => {
     client = database();
     assignmentModel = createAssignmentModel(client);
-    studentModel = createStudentModel(client);
     courseModel = createCourseModel(client);
+    studentModel = createStudentModel(client);
   });
 
   beforeEach(async () => {

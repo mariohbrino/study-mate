@@ -65,11 +65,13 @@ export default function Home() {
 
             <h1 className="text-5xl leading-[1.08] font-bold tracking-tight text-zinc-950 sm:text-6xl lg:text-7xl dark:text-white">
               Make every
-              <span className="text-primary block">study session</span>
+              <span className="block text-indigo-700 dark:text-indigo-300">
+                study session
+              </span>
               count.
             </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-600 sm:text-xl dark:text-zinc-300">
+            <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-700 sm:text-xl dark:text-zinc-300">
               Study Mate helps students organize courses, manage assignments,
               and plan study sessions so they can stay focused and make progress
               toward their academic goals.
@@ -77,7 +79,7 @@ export default function Home() {
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <SignUpButton>
-                <button className="bg-primary text-primary-foreground focus-visible:ring-ring inline-flex h-12 cursor-pointer items-center gap-2 rounded-full px-7 text-sm font-semibold shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2">
+                <button className="dark:bg-primary dark:text-primary-foreground focus-visible:ring-ring inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-indigo-700 px-7 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2">
                   Get started
                   <ArrowRight size={18} aria-hidden="true" />
                 </button>
@@ -112,7 +114,7 @@ export default function Home() {
                     Everything in one place
                   </p>
                 </div>
-                <div className="bg-primary/10 text-primary rounded-xl p-3">
+                <div className="rounded-xl bg-indigo-100 p-3 text-indigo-700 dark:bg-indigo-400/15 dark:text-indigo-300">
                   <GraduationCap size={25} aria-hidden="true" />
                 </div>
               </div>
@@ -130,7 +132,7 @@ export default function Home() {
                   </div>
                   <CheckCircle2
                     size={20}
-                    className="text-primary"
+                    className="text-indigo-700 dark:text-indigo-300"
                     aria-hidden="true"
                   />
                 </div>
@@ -147,7 +149,7 @@ export default function Home() {
                   </div>
                   <CheckCircle2
                     size={20}
-                    className="text-primary"
+                    className="text-indigo-700 dark:text-indigo-300"
                     aria-hidden="true"
                   />
                 </div>
@@ -166,17 +168,17 @@ export default function Home() {
                   </div>
                   <CheckCircle2
                     size={20}
-                    className="text-primary"
+                    className="text-indigo-700 dark:text-indigo-300"
                     aria-hidden="true"
                   />
                 </div>
               </div>
 
-              <div className="bg-primary/10 dark:bg-primary/15 mt-6 rounded-2xl p-5">
+              <div className="mt-6 rounded-2xl bg-indigo-50 p-5 dark:bg-indigo-400/10">
                 <div className="flex items-center gap-3">
                   <Sparkles
                     size={20}
-                    className="text-primary"
+                    className="text-indigo-700 dark:text-indigo-300"
                     aria-hidden="true"
                   />
                   <p className="text-foreground text-sm font-semibold">
@@ -197,7 +199,7 @@ export default function Home() {
       <section id="features" className="px-6 py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-2xl text-center">
-            <span className="text-primary text-sm font-semibold tracking-widest uppercase">
+            <span className="text-sm font-semibold tracking-widest text-indigo-700 uppercase dark:text-indigo-300">
               Everything you need
             </span>
             <h2 className="text-foreground mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -220,7 +222,7 @@ export default function Home() {
                   className="group border-border bg-card hover:border-primary/40 hover:shadow-primary/5 rounded-2xl border p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="bg-primary/10 text-primary rounded-xl p-3">
+                    <div className="rounded-xl bg-indigo-100 p-3 text-indigo-700 dark:bg-indigo-400/15 dark:text-indigo-300">
                       <Icon size={25} aria-hidden="true" />
                     </div>
                     <span className="text-muted-foreground font-mono text-sm">

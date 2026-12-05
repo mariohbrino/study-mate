@@ -364,6 +364,9 @@ tablet, and mobile screen sizes.
 
 - Use a compact navigation menu.
 
+- Reserve avatar space while authentication loads, and keep theme and menu buttons
+  fixed-size to prevent signed-in navigation shifts.
+
 - Display cards in a single column.
 
 - Make forms use the available screen width.

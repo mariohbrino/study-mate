@@ -2,9 +2,18 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { usePathname } from "next/navigation";
 import type { ComponentProps, ReactNode } from "react";
+import { compile } from "tailwindcss";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import Navigation from "@/components/Navigation";
+
+const { authentication } = vi.hoisted(() => ({
+  authentication: {
+    isLoaded: true,
+    isSignedIn: true,
+    isUserButtonMounted: true,
+  },
+}));
 
 vi.mock("next/navigation", () => ({
   usePathname: vi.fn(),
@@ -38,19 +47,128 @@ vi.mock("@clerk/nextjs", () => ({
   }: {
     when: "signed-in" | "signed-out";
     children: ReactNode;
-  }) => (when === "signed-in" ? <>{children}</> : null),
+  }) =>
+    authentication.isLoaded &&
+    authentication.isSignedIn === (when === "signed-in") ? (
+      <>{children}</>
+    ) : null,
+  useAuth: () => authentication,
   SignInButton: ({ children }: { children: ReactNode }) => <>{children}</>,
   SignUpButton: ({ children }: { children: ReactNode }) => <>{children}</>,
-  UserButton: () => <div data-testid="user-button" />,
+  UserButton: () =>
+    authentication.isUserButtonMounted ? (
+      <button aria-label="Open user menu" />
+    ) : null,
 }));
+
+async function applyTailwindUtilities(
+  element: Element,
+): Promise<HTMLStyleElement> {
+  // jsdom needs generated utilities to check fixed dimensions.
+  const compiler = await compile(
+    "@theme { --spacing: 0.25rem; } @tailwind utilities;",
+  );
+  const style = document.createElement("style");
+  style.textContent = compiler.build(Array.from(element.classList));
+  document.head.append(style);
+  return style;
+}
 
 describe("navigation component", () => {
   beforeEach(() => {
     vi.mocked(usePathname).mockReturnValue("/");
+    authentication.isLoaded = true;
+    authentication.isSignedIn = true;
+    authentication.isUserButtonMounted = true;
+  });
+
+  it("keeps space for the user menu while authentication and the avatar load", async () => {
+    authentication.isLoaded = false;
+    authentication.isSignedIn = false;
+    authentication.isUserButtonMounted = false;
+
+    const { rerender } = render(<Navigation initialSignedIn />);
+    const themeButton = screen.getByRole("button", {
+      name: /Switch to (light|dark) mode/,
+    });
+    const menuButton = screen.getByRole("button", {
+      name: "Open navigation menu",
+    });
+    const userMenuSlot = themeButton.nextElementSibling;
+
+    expect(userMenuSlot).not.toBeNull();
+    expect(userMenuSlot).not.toBe(menuButton);
+    if (!userMenuSlot) throw new Error("Missing user menu slot");
+    expect(userMenuSlot.nextElementSibling).toBe(menuButton);
+
+    const style = await applyTailwindUtilities(userMenuSlot);
+    try {
+      const loadingWidth = getComputedStyle(userMenuSlot).width;
+      expect(loadingWidth).not.toMatch(/^(auto)?$/);
+
+      authentication.isLoaded = true;
+      authentication.isSignedIn = true;
+      rerender(<Navigation initialSignedIn />);
+
+      expect(themeButton.nextElementSibling).toBe(userMenuSlot);
+      expect(userMenuSlot.nextElementSibling).toBe(menuButton);
+      expect(getComputedStyle(userMenuSlot).width).toBe(loadingWidth);
+
+      authentication.isUserButtonMounted = true;
+      rerender(<Navigation initialSignedIn />);
+
+      expect(
+        screen.getByRole("button", { name: "Open user menu" }).parentElement,
+      ).toBe(userMenuSlot);
+      expect(getComputedStyle(userMenuSlot).width).toBe(loadingWidth);
+    } finally {
+      style.remove();
+    }
+  });
+
+  it("keeps the mobile menu button the same width when opened", async () => {
+    const user = userEvent.setup();
+    render(<Navigation initialSignedIn />);
+    const menuButton = screen.getByRole("button", {
+      name: "Open navigation menu",
+    });
+    const style = await applyTailwindUtilities(menuButton);
+
+    try {
+      const closedWidth = getComputedStyle(menuButton).width;
+      expect(closedWidth).not.toMatch(/^(auto)?$/);
+
+      await user.click(menuButton);
+
+      expect(menuButton).toHaveAttribute("aria-expanded", "true");
+      expect(getComputedStyle(menuButton).width).toBe(closedWidth);
+    } finally {
+      style.remove();
+    }
+  });
+
+  it("shows sign-in controls instead of the user menu when signed out", () => {
+    authentication.isSignedIn = false;
+    render(<Navigation initialSignedIn={false} />);
+
+    expect(screen.getByRole("link", { name: "Sign In" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sign Up" })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Open user menu" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("shows sign-in controls, not an avatar placeholder, for guests before authentication loads", () => {
+    authentication.isLoaded = false;
+    authentication.isSignedIn = false;
+    const { container } = render(<Navigation initialSignedIn={false} />);
+
+    expect(screen.getByRole("link", { name: "Sign In" })).toBeInTheDocument();
+    expect(container.querySelector(".animate-pulse")).toBeNull();
   });
 
   it("displays all navigation links", () => {
-    render(<Navigation />);
+    render(<Navigation initialSignedIn />);
 
     const navigation = screen.getByRole("navigation", {
       name: "Main navigation",
@@ -64,7 +182,7 @@ describe("navigation component", () => {
   it("closes the mobile menu when clicking the Study Mate logo", async () => {
     const user = userEvent.setup();
 
-    render(<Navigation />);
+    render(<Navigation initialSignedIn />);
 
     await user.click(
       screen.getByRole("button", { name: "Open navigation menu" }),
@@ -80,7 +198,7 @@ describe("navigation component", () => {
   it("marks the current page as active", () => {
     vi.mocked(usePathname).mockReturnValue("/assignments");
 
-    render(<Navigation />);
+    render(<Navigation initialSignedIn />);
 
     expect(screen.getByRole("link", { name: "Assignments" })).toHaveAttribute(
       "aria-current",
@@ -91,7 +209,7 @@ describe("navigation component", () => {
   it("opens the mobile navigation menu", async () => {
     const user = userEvent.setup();
 
-    render(<Navigation />);
+    render(<Navigation initialSignedIn />);
 
     await user.click(
       screen.getByRole("button", { name: "Open navigation menu" }),
@@ -105,7 +223,7 @@ describe("navigation component", () => {
   it("closes the mobile menu after selecting a link", async () => {
     const user = userEvent.setup();
 
-    render(<Navigation />);
+    render(<Navigation initialSignedIn />);
 
     await user.click(
       screen.getByRole("button", { name: "Open navigation menu" }),

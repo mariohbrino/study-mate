@@ -57,6 +57,7 @@ export const studySessionQuerySchema = paginationSchema({
     (value: unknown) => (value === "" ? undefined : value),
     z.iso.date().optional(),
   ),
+  view: z.enum(["list", "table"]).default("list"),
 });
 
 export type StudySessionFormInput = z.infer<typeof studySessionFormSchema>;

@@ -12,7 +12,7 @@ export const FieldErrors = ({
       id={id}
       aria-live="polite"
       aria-atomic="true"
-      className="flex flex-col gap-1 text-sm text-red-600 dark:text-red-400"
+      className="text-destructive flex flex-col gap-1 text-sm"
     >
       {errors.map((error) => (
         <li key={error}>{error}</li>

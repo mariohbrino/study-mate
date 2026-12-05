@@ -1,12 +1,12 @@
 import { auth } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import ErrorCard from "@/components/ErrorCard";
 import Pagination from "@/components/Pagination";
 import StudySessionContent from "@/components/study-sessions/StudySessionContent";
+import { PrimaryLink } from "@/components/ui/FormButtons";
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
 import { createStudySessionModel } from "@/models/study-session.model";
@@ -45,6 +45,8 @@ export default async function StudySessionsPage({ searchParams }: Props) {
     );
   }
 
+  const viewMode = validated.data.query.view;
+
   const student = await getAuthStudent();
   if (!student) notFound();
   const db = database();
@@ -77,16 +79,17 @@ export default async function StudySessionsPage({ searchParams }: Props) {
     <Suspense fallback={null}>
       <main className={MAIN}>
         <div className="flex items-center justify-between gap-4">
-          <h1 className="text-2xl font-bold">Study Sessions</h1>
-          <Link
-            className="bg-foreground text-background hover:bg-foreground/85 focus-visible:ring-ring inline-flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-            href="/study-sessions/new"
-          >
-            Create
-          </Link>
+          <div>
+            <p className="text-muted-foreground text-sm font-medium tracking-wide uppercase">
+              Study Sessions Overview
+            </p>
+            <h1 className="text-2xl font-bold">Study Sessions</h1>
+          </div>
+          <PrimaryLink href="/study-sessions/new">Create</PrimaryLink>
         </div>
         <StudySessionContent
           sessions={result.data}
+          viewMode={viewMode}
           assignments={assignments.map(({ id, title }) => ({ id, title }))}
         />
         <Pagination

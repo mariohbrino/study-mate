@@ -3,6 +3,12 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
 
+import {
+  FilterBar,
+  FilterField,
+  FilterInput,
+} from "@/components/ui/FilterControls";
+
 export function SearchCourse() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
@@ -24,14 +30,17 @@ export function SearchCourse() {
   }, 300);
 
   return (
-    <form className="flex w-full flex-col">
-      <input
-        className="bg-background border-border rounded-md border p-2"
-        type="search"
-        placeholder="Search courses..."
-        defaultValue={searchParams.get("name")?.toString()}
-        onChange={(e) => handleSearch(e.target.value)}
-      />
+    <form onSubmit={(e) => e.preventDefault()}>
+      <FilterBar className="grid-cols-1">
+        <FilterField label="Search">
+          <FilterInput
+            type="search"
+            placeholder="Course name"
+            defaultValue={searchParams.get("name")?.toString()}
+            onChange={(e) => handleSearch(e.target.value)}
+          />
+        </FilterField>
+      </FilterBar>
     </form>
   );
 }

@@ -142,7 +142,7 @@ describe("study session server actions", () => {
       durationMinutes: "30",
     });
 
-    await expect(removeStudySession({}, session.id)).rejects.toThrow(
+    await expect(removeStudySession(session.id)).rejects.toThrow(
       "NEXT_REDIRECT:/study-sessions",
     );
     expect(await sessionModel.findById(session.id, authStudentId)).toBeNull();
@@ -213,7 +213,7 @@ describe("study session server actions", () => {
       session.id,
       validForm({ title: "Unauthorized update" }),
     );
-    const removeResult = await removeStudySession({}, session.id);
+    const removeResult = await removeStudySession(session.id);
 
     expect(createResult.message).toBe("Unauthorized.");
     expect(updateResult.message).toBe("Unauthorized.");
@@ -241,7 +241,7 @@ describe("study session server actions", () => {
       foreignSession.id,
       validForm({ title: "Attempted takeover" }),
     );
-    const removeResult = await removeStudySession({}, foreignSession.id);
+    const removeResult = await removeStudySession(foreignSession.id);
 
     expect(updateResult.message).toBe("Study session not found.");
     expect(removeResult.message).toBe("Study session not found.");
@@ -252,7 +252,7 @@ describe("study session server actions", () => {
 
   it("rejects invalid identifiers for update and remove", async () => {
     const updateResult = await updateStudySession({}, "invalid", validForm());
-    const removeResult = await removeStudySession({}, "invalid");
+    const removeResult = await removeStudySession("invalid");
     expect(updateResult.message).toBe("Invalid study session ID.");
     expect(removeResult.message).toBe("Invalid study session ID.");
   });
