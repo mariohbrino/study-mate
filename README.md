@@ -1,6 +1,8 @@
 # Study Mate
 
-A study companion application to help you manage and organize your study sessions effectively.
+Study Mate is a study companion application designed to help students organize their courses, assignments, deadlines, and study sessions. It helps students manage their academic responsibilities and plan their study activities in one place.
+
+**Live Application:** https://study-mate-alpha-bay.vercel.app/
 
 ## Team Members
 
@@ -10,26 +12,55 @@ A study companion application to help you manage and organize your study session
 - Israel Essien (@israelessien48-art)
 - Saleh Ntege (@salehish)
 
+## Technologies Used
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- PostgreSQL
+- Drizzle ORM
+- Clerk Authentication
+
 ## Prerequisites
+
+Before setting up the project, make sure you have:
 
 - Node.js (version 20.9 or later)
 - npm
+- Docker Desktop
+- Git
 
-## Set up
+## Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mariohbrino/study-mate.git
+cd study-mate
+```
+
+Install dependencies:
 
 ```bash
 npm install
 ```
 
+Configure the required environment variables using the project's environment configuration example, if provided. The application requires database and Clerk authentication settings. Do not commit secret keys to the repository.
+
 ## Development
 
-To start the development server, run:
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Code style, formatting, and type checking:
+Open http://localhost:3000 in your browser.
+
+## Code Quality
+
+Run the following commands to check and format the code:
 
 ```bash
 npm run lint
@@ -37,31 +68,91 @@ npm run format
 npm run typecheck
 ```
 
-## Docker
+## Database Setup with Docker
 
-Before proceeding, ensure that Docker is installed and running on your system. Install
-docker on your system, see the [official docs](https://www.docker.com/products/docker-desktop/),
-and then set up the local database using docker compose:
+Make sure Docker Desktop is installed and running.
+
+Start the local database:
 
 ```bash
 docker compose up -d
 ```
 
-To stop and remove the local database container, run:
+To stop and remove the local database container:
 
 ```bash
 docker compose down
 ```
 
-> [!NOTE]
-> To remove the volume use tag `-v` with the `docker compose down` command.
-> This will remove the associated volumes along with the container, ensuring a clean
-> state for the database.
+To remove the associated database volume as well:
 
-## Migrate
+```bash
+docker compose down -v
+```
 
-To apply database migrations using the local database container, run:
+**Note:** Removing the volume also deletes the local database data.
+
+## Database Migrations
+
+After starting the local database, apply the migrations:
 
 ```bash
 npm run db:migrate
 ```
+
+## Deployment
+
+Study Mate is deployed using Vercel.
+
+**Live URL:** https://study-mate-alpha-bay.vercel.app/
+
+To deploy your own copy:
+
+1. Push the project to a GitHub repository.
+2. Import the repository into Vercel.
+3. Configure the required environment variables in the Vercel project settings, including database and Clerk authentication settings.
+4. Make sure the production database is accessible to the deployment.
+5. Deploy the application using Vercel.
+6. Check the deployment and confirm that the application loads correctly.
+
+For more information, see the [Vercel deployment documentation](https://nextjs.org/docs/app/getting-started/deploying).
+
+**Authentication note:** The current team deployment uses Clerk Development Mode.
+
+## API Documentation
+
+The application provides API routes for managing courses, assignments, and study sessions.
+
+| API Route | Description |
+|---|---|
+| `/api/courses` | Retrieves and creates courses. |
+| `/api/courses/[id]` | Retrieves, updates, and deletes an individual course. |
+| `/api/assignments` | Retrieves and creates assignments. |
+| `/api/assignments/[id]` | Retrieves, updates, and deletes an individual assignment. |
+| `/api/study-sessions` | Retrieves and creates study sessions. |
+| `/api/study-sessions/[id]` | Retrieves, updates, and deletes an individual study session. |
+
+These routes use authentication and database models to manage student records. The available operations depend on the HTTP method and the specific route.
+
+## Main Features
+
+- Student authentication and protected pages.
+- Course management.
+- Assignment management and status tracking.
+- Study session scheduling and management.
+- Search and filtering of study information.
+- Responsive user interface.
+
+## Known Limitations and Future Improvements
+
+The following are possible improvements for future development:
+
+- Add notifications and reminders for upcoming assignment deadlines.
+- Add a calendar view for assignments and study sessions.
+- Introduce analytics to help students monitor their study progress.
+- Improve application loading performance.
+- Expand the dashboard with additional study statistics.
+
+## Project Repository
+
+https://github.com/mariohbrino/study-mate
