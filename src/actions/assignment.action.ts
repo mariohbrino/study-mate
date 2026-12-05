@@ -168,7 +168,7 @@ export async function removeAssignment(
     }
   } catch (error) {
     console.error("Error occurred while deleting assignment", error);
-    return { message: "Unable to delete assignment." };
+    throw new Error("Failed to delete assignment");
   }
 
   revalidatePath("/assignments");

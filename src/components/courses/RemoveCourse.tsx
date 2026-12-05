@@ -1,6 +1,6 @@
 "use client";
 
-import { LoaderIcon, PenIcon, Trash2Icon } from "lucide-react";
+import { LoaderIcon, Trash2Icon, XIcon } from "lucide-react";
 import { useActionState, useState } from "react";
 
 import { removeCourse } from "@/actions/course.action";
@@ -13,7 +13,10 @@ const removeAction = async (id: string) => {
     await removeCourse(id);
     return initialState;
   } catch {
-    return { error: "Failed to remove the course. Please try again." };
+    return {
+      error:
+        "Failed to remove the course, it may have an assignment associated with it. Please try again later.",
+    };
   }
 };
 
@@ -57,7 +60,7 @@ export const RemoveCourse = ({ id }: { id: string }) => {
             onClick={() => setDismissed(true)}
             className="shrink-0 rounded-sm opacity-80 hover:opacity-100"
           >
-            <PenIcon aria-hidden="true" className="size-4" />
+            <XIcon aria-hidden="true" className="size-4" />
           </button>
         </div>
       )}

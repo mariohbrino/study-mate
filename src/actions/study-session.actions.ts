@@ -150,17 +150,19 @@ export async function updateStudySession(
 }
 
 export async function removeStudySession(
-  prevState: RemoveState,
   studySessionId: string,
 ): Promise<RemoveState> {
-  void prevState;
   const authStudent = await getAuthStudent();
-  if (!authStudent) return { message: "Unauthorized." };
+  if (!authStudent) {
+    return { message: "Unauthorized." };
+  }
 
   const validatedId = studySessionSearchParamsSchema.safeParse({
     id: studySessionId,
   });
-  if (!validatedId.success) return { message: "Invalid study session ID." };
+  if (!validatedId.success) {
+    return { message: "Invalid study session ID." };
+  }
 
   try {
     const removed = await createStudySessionModel(database()).remove(

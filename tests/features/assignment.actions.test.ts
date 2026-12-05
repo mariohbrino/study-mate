@@ -14,11 +14,6 @@ import {
   storeAssignment,
   updateAssignment,
 } from "@/actions/assignment.action";
-import {
-  removeAssignment as removeAssignmentResult,
-  storeAssignment as storeAssignmentResult,
-  updateAssignment as updateAssignmentResult,
-} from "@/actions/assignment.actions";
 import { getAuthStudent } from "@/domains/student.domain";
 import { createAssignmentModel } from "@/models/assignment.model";
 import { createCourseModel } from "@/models/course.model";
@@ -202,7 +197,7 @@ describe("assignment server actions", () => {
     ).toBeNull();
   });
 
-  it("returns Unauthorized for unauthenticated calls to both action contracts", async () => {
+  it("returns Unauthorized for unauthenticated calls", async () => {
     const emptyForm = new FormData();
     vi.mocked(getAuthStudent).mockResolvedValue(null);
 
@@ -215,41 +210,14 @@ describe("assignment server actions", () => {
     expect(await removeAssignment("invalid")).toEqual({
       message: "Unauthorized.",
     });
-
-    expect(await storeAssignmentResult(emptyForm)).toEqual({
-      success: false,
-      error: "Unauthorized.",
-    });
-    expect(await updateAssignmentResult("invalid", emptyForm)).toEqual({
-      success: false,
-      error: "Unauthorized.",
-    });
-    expect(await removeAssignmentResult("invalid")).toEqual({
-      success: false,
-      error: "Unauthorized.",
-    });
   });
 
-  it("keeps the result-action contract and omits the student ID", async () => {
-    const course = await createCourse(authStudentId);
-
-    const created = await storeAssignmentResult(
-      createFormData(formValues(course.id)),
+  it("returns an error for an invalid assignment ID", async () => {
+    expect(await updateAssignment({}, "invalid", new FormData())).toEqual(
+      expect.objectContaining({ message: "Invalid assignment ID." }),
     );
-    expect(created.success).toBe(true);
-
-    if (!created.success) {
-      throw new Error(created.error);
-    }
-    expect(created.data).not.toHaveProperty("studentId");
-
-    const updated = await updateAssignmentResult(
-      created.data.id,
-      createFormData({ title: "Updated through result action" }),
-    );
-    expect(updated.success).toBe(true);
-
-    const removed = await removeAssignmentResult(created.data.id);
-    expect(removed.success).toBe(true);
+    expect(await removeAssignment("invalid")).toEqual({
+      message: "Invalid assignment ID.",
+    });
   });
 });

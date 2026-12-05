@@ -2,16 +2,32 @@
 
 import { removeStudySession } from "@/actions/study-session.actions";
 import type { RemoveState } from "@/types/remove-state.type";
-import { LoaderIcon, PenIcon, Trash2Icon } from "lucide-react";
+import { LoaderIcon, Trash2Icon, XIcon } from "lucide-react";
 import { useActionState, useState } from "react";
+
+const initialState: RemoveState = {};
+
+const removeStudySessionAction = async (id: string): Promise<RemoveState> => {
+  try {
+    await removeStudySession(id);
+    return initialState;
+  } catch {
+    return {
+      error:
+        "Failed to remove the study session, it may have an assignment associated with it. Please try again later.",
+    };
+  }
+};
 
 export default function RemoveStudySession({ id }: { id: string }) {
   const [state, formAction, pending] = useActionState(
-    (prevState: RemoveState) => removeStudySession(prevState, id),
-    {},
+    () => removeStudySessionAction(id),
+    initialState,
   );
+
   const [dismissed, setDismissed] = useState(false);
   const showError = Boolean(state?.error) && !dismissed;
+
   return (
     <form
       action={formAction}
@@ -42,7 +58,7 @@ export default function RemoveStudySession({ id }: { id: string }) {
             onClick={() => setDismissed(true)}
             className="shrink-0 rounded-sm opacity-80 hover:opacity-100"
           >
-            <PenIcon aria-hidden="true" className="size-4" />
+            <XIcon aria-hidden="true" className="size-4" />
           </button>
         </div>
       )}
