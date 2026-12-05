@@ -1,6 +1,10 @@
 # Study Mate
 
-A study companion application to help you manage and organize your study sessions effectively.
+Study Mate is a study companion application designed to help students organize their courses, assignments, deadlines, and study sessions. It helps students manage their academic responsibilities and plan their study activities in one place.
+
+**Live Application:** https://study-mate-alpha-bay.vercel.app/
+
+**Project Repository:** https://github.com/mariohbrino/study-mate
 
 ## Team Members
 
@@ -10,16 +14,41 @@ A study companion application to help you manage and organize your study session
 - Israel Essien (@israelessien48-art)
 - Saleh Ntege (@salehish)
 
+## Technologies Used
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- PostgreSQL
+- Drizzle ORM
+- Clerk Authentication
+
 ## Prerequisites
+
+Before setting up the project, make sure you have:
 
 - Node.js (version 20.9 or later)
 - npm
+- Docker Desktop
+- Git
 
-## Set up
+## Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mariohbrino/study-mate.git
+cd study-mate
+```
+
+Install dependencies:
 
 ```bash
 npm install
 ```
+
+### Environment Configuration
 
 Copy the example environment file:
 
@@ -29,21 +58,25 @@ cp .env.example .env
 
 Update `.env` for your setup:
 
-- **Local database:** If using a local database, set the database connection URL to your locally running database.
-- **Docker database:** If using a Docker database, start the database as described in [Docker](#docker) and use the connection settings from `.env.example`, adjusting them to match your Docker configuration if needed.
+- **Local database:** Set the database connection URL to your locally running database.
+- **Docker database:** Start the database as described in [Database Setup with Docker](#database-setup-with-docker) and use the connection settings from `.env.example`, adjusting them to match your Docker configuration if needed.
 - **Clerk:** Create an application in the [Clerk dashboard](https://dashboard.clerk.com/). Copy its test publishable key and secret key into the corresponding Clerk variables in `.env`, using the variable names in `.env.example`.
 
-Keep `.env` and your Clerk secret key private; do not commit them.
+Keep `.env` and your Clerk secret key private. Do not commit them to the repository.
 
 ## Development
 
-To start the development server, run:
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Code style, formatting, and type checking:
+Open http://localhost:3000 in your browser.
+
+## Code Quality
+
+Run the following commands to check and format the code:
 
 ```bash
 npm run lint
@@ -51,86 +84,87 @@ npm run format
 npm run typecheck
 ```
 
-## Docker
+## Database Setup with Docker
 
-Before proceeding, ensure that Docker is installed and running on your system. Install
-docker on your system, see the [official docs](https://www.docker.com/products/docker-desktop/),
-and then set up the local database using docker compose:
+Make sure Docker Desktop is installed and running.
+
+Start the local database:
 
 ```bash
 docker compose up -d
 ```
 
-To stop and remove the local database container, run:
+To stop and remove the local database container:
 
 ```bash
 docker compose down
 ```
 
-> [!NOTE]
-> To remove the volume use tag `-v` with the `docker compose down` command.
-> This will remove the associated volumes along with the container, ensuring a clean
-> state for the database.
+To remove the associated database volume as well:
 
-## Migrate
+```bash
+docker compose down -v
+```
 
-To apply database migrations using the local database container, run:
+**Note:** Removing the volume also deletes the local database data.
+
+## Database Migrations
+
+After starting and configuring the local database, apply the migrations:
 
 ```bash
 npm run db:migrate
 ```
 
-## API Endpoints and Actions
+## Deployment
 
-The API endpoints provide get entities, find by id, create, and edit operations for courses, assignments, and study sessions. The actions section below describes the corresponding functions for each operation.
+Study Mate is deployed using Vercel.
 
-### Authentication
+**Live URL:** https://study-mate-alpha-bay.vercel.app/
 
-- **Sign up:** `/sign-up`
-- **Sign in:** `/sign-in`
+To deploy your own copy:
 
-### Courses Endpoints
+1. Push the project to a GitHub repository.
+2. Import the repository into Vercel.
+3. Configure the required environment variables in the Vercel project settings, including database and Clerk authentication settings.
+4. Make sure the production database is accessible to the deployment.
+5. Deploy the application using Vercel.
+6. Check the deployment and confirm that the application loads correctly.
 
-- **Get all courses:** `/courses`
-- **Get a specific course:** `/courses/:id`
-- **Create a new course:** `/courses/new`
-- **Edit a course:** `/courses/:id/edit`
+For more information, see the [Next.js deployment documentation](https://nextjs.org/docs/app/getting-started/deploying).
 
-### Assignment Endpoints
+**Authentication note:** The current team deployment uses Clerk Development Mode.
 
-- **Get all assignments:** `/assignments`
-- **Get a specific assignment:** `/assignments/:id`
-- **Create a new assignment:** `/assignments/new`
-- **Edit an assignment:** `/assignments/:id/edit`
+## API Documentation
 
-### Study Sessions Endpoints
+The application provides API routes for managing courses, assignments, and study sessions.
 
-- **Get all study sessions:** `/study-sessions`
-- **Get a specific study session:** `/study-sessions/:id`
-- **Create a new study session:** `/study-sessions/new`
+| API Route | Description |
+|---|---|
+| `/api/courses` | Retrieves and creates courses. |
+| `/api/courses/[id]` | Retrieves, updates, and deletes an individual course. |
+| `/api/assignments` | Retrieves and creates assignments. |
+| `/api/assignments/[id]` | Retrieves, updates, and deletes an individual assignment. |
+| `/api/study-sessions` | Retrieves and creates study sessions. |
+| `/api/study-sessions/[id]` | Retrieves, updates, and deletes an individual study session. |
 
-### Course Actions
+These routes use authentication and database models to manage student records. Available operations depend on the HTTP method and the specific route.
 
-- **Store a course:** `storeCourse`
-- **Update a course:** `updateCourse`
-- **Remove a course:** `removeCourse`
+## Main Features
 
-### Study Session Actions
+- Student authentication and protected pages.
+- Course management.
+- Assignment management and status tracking.
+- Study session scheduling and management.
+- Search and filtering of study information.
+- Responsive user interface.
 
-- **Store a study session:** `storeStudySession`
-- **Update a study session:** `updateStudySession`
-- **Remove a study session:** `removeStudySession`
+## Known Limitations and Future Improvements
 
-### Assignment Actions
+Possible improvements for future development include:
 
-- **Store an assignment:** `storeAssignment`
-- **Update an assignment:** `updateAssignment`
-- **Remove an assignment:** `removeAssignment`
-
-## Opportunities
-
-The application misses some features and improvements that could enhance the user expericene, such as:
-
-- Adding notifications for upcoming assignments and study sessions.
-- Implementing a calendar view for better visualization of study sessions.
-- Providing analytics and progress tracking for courses and assignments.
+- Adding notifications and reminders for upcoming assignment deadlines.
+- Adding a calendar view for assignments and study sessions.
+- Introducing analytics to help students monitor their study progress.
+- Improving application loading performance.
+- Expanding the dashboard with additional study statistics.

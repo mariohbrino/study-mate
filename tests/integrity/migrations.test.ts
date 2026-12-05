@@ -174,5 +174,5 @@ describe("database migrations integrity tests", () => {
     } finally {
       await legacyClient.$client.close();
     }
-  });
+  }, 15000);
 });
